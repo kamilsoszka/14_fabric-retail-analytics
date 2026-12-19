@@ -375,4 +375,6 @@ In progress: Technical hardening, extended automated testing, CI/CD automation, 
 
 License
 
-See the repository's LICENSE file for licensing information.
+This project is licensed under the MIT License.
+
+See the LICENSE file for the full license text.
