@@ -4,8 +4,8 @@ table gold_dim_customer
 
 	column customer_id
 		dataType: int64
-		isKey
 		isHidden
+		isKey
 		formatString: 0
 		lineageTag: f686566c-0a0b-aacc-58bd-0620b6961925
 		sourceLineageTag: customer_id
@@ -257,3 +257,4 @@ table gold_dim_customer
 			entityName: gold_dim_customer
 			schemaName: dbo
 			expressionSource: 'DirectLake - lh_retail_analytics'
+

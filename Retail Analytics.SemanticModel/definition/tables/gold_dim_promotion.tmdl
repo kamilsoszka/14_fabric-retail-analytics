@@ -4,8 +4,8 @@ table gold_dim_promotion
 
 	column promo_id
 		dataType: int64
-		isKey
 		isHidden
+		isKey
 		formatString: 0
 		lineageTag: fad59779-9cd0-7e54-605d-b4d8baf6e34d
 		sourceLineageTag: promo_id
@@ -202,3 +202,4 @@ table gold_dim_promotion
 			entityName: gold_dim_promotion
 			schemaName: dbo
 			expressionSource: 'DirectLake - lh_retail_analytics'
+

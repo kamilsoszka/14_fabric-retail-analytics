@@ -4,8 +4,8 @@ table gold_fact_sales
 
 	column sales_id
 		dataType: int64
-		isKey
 		isHidden
+		isKey
 		formatString: 0
 		lineageTag: 02884332-71c6-471b-fe3d-b975d5a6e413
 		sourceLineageTag: sales_id
@@ -283,3 +283,4 @@ table gold_fact_sales
 			entityName: gold_fact_sales
 			schemaName: dbo
 			expressionSource: 'DirectLake - lh_retail_analytics'
+

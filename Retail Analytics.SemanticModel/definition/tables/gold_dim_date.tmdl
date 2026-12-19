@@ -5,8 +5,8 @@ table gold_dim_date
 
 	column date_key
 		dataType: int64
-		isKey
 		isHidden
+		isKey
 		formatString: 0
 		lineageTag: 5c93cb95-355c-bcd8-de52-64196cc9dbec
 		sourceLineageTag: date_key
@@ -214,3 +214,4 @@ table gold_dim_date
 			entityName: gold_dim_date
 			schemaName: dbo
 			expressionSource: 'DirectLake - lh_retail_analytics'
+

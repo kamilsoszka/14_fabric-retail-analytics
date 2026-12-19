@@ -17,3 +17,4 @@ relationship b88bc1a8-3e73-8d6d-0faa-1c5ce4328517
 relationship 90b685b2-3a51-f716-ac74-b59fa2372f6b
 	fromColumn: gold_fact_sales.promo_id
 	toColumn: gold_dim_promotion.promo_id
+

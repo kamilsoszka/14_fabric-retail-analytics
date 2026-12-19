@@ -19,3 +19,4 @@ ref table gold_dim_promotion
 ref table gold_dim_store
 ref table gold_fact_sales
 ref table _Measures
+

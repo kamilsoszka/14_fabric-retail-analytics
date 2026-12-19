@@ -4,8 +4,8 @@ table gold_dim_product
 
 	column product_id
 		dataType: int64
-		isKey
 		isHidden
+		isKey
 		formatString: 0
 		lineageTag: a19b22a4-0566-4dc7-5ca2-a1cf950445d6
 		sourceLineageTag: product_id
@@ -269,3 +269,4 @@ table gold_dim_product
 			entityName: gold_dim_product
 			schemaName: dbo
 			expressionSource: 'DirectLake - lh_retail_analytics'
+
