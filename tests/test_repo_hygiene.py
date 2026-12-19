@@ -17,9 +17,8 @@ def test_no_forbidden_artifacts():
 
 def test_package_version():
     import importlib.util
-    spec = importlib.util.spec_from_file_location(
-        "retail_analytics", ROOT / "src" / "retail_analytics" / "__init__.py"
-    )
+
+    spec = importlib.util.spec_from_file_location("retail_analytics", ROOT / "src" / "retail_analytics" / "__init__.py")
     assert spec and spec.loader
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
