@@ -30,6 +30,13 @@ from pyspark.sql import functions as F
 RUN_ID = str(uuid.uuid4())
 NOW = datetime.now(timezone.utc)
 
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
 # CELL ********************
 
 DIM_MAP = {
@@ -43,6 +50,13 @@ for gold, silver in DIM_MAP.items():
     df = spark.table(silver).withColumn("_gold_built_at_utc", F.lit(NOW).cast("timestamp"))
     df.write.format("delta").mode("overwrite").option("overwriteSchema", "true").saveAsTable(gold)
     print(f"{gold}: {df.count()} rows")
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
 
 # CELL ********************
 
@@ -59,6 +73,13 @@ if total != distinct:
     raise ValueError(f"gold_fact_sales grain violation: {total} rows, {distinct} distinct sales_id")
 fact.write.format("delta").mode("overwrite").option("overwriteSchema", "true").saveAsTable("gold_fact_sales")
 print(f"gold_fact_sales: {total} rows, grain OK")
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
 
 # CELL ********************
 

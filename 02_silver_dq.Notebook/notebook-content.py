@@ -42,6 +42,13 @@ TABLE_KEYS = {
     "sales": ["sales_id"],
 }
 
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
 # CELL ********************
 
 def _ensure_quarantine():
@@ -78,6 +85,13 @@ def _null_pk(df, pk_cols):
         cond = x if cond is None else (cond | x)
     return df.filter(cond)
 
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
 # CELL ********************
 
 _ensure_quarantine()
@@ -99,6 +113,13 @@ for table, keys in TABLE_KEYS.items():
     silver_summary.append((target, n))
     print(f"{target}: {n} rows (null_pk={n_nulls}, dup_pk={n_dups})")
 
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
 # CELL ********************
 
 fact = spark.table("silver_sales")
@@ -118,6 +139,13 @@ for fk_col, dim_table in fk_dimensions.items():
         fact = fact.join(dim, fact[fk_col] == dim["_k"], "left_semi")
 fact.write.format("delta").mode("overwrite").option("overwriteSchema", "true").saveAsTable("silver_sales")
 print(f"silver_sales after FK checks: {fact.count()} rows")
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
 
 # CELL ********************
 
