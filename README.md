@@ -373,8 +373,6 @@ Completed: Core Bronze, Silver, Gold, and Power BI dashboard implementation.
 
 In progress: Technical hardening, extended automated testing, CI/CD automation, and documentation improvements.
 
-License
+## License
 
-This project is licensed under the MIT License.
-
-See the LICENSE file for the full license text.
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
