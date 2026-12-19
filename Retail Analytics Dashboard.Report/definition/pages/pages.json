@@ -1,0 +1,9 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
+  "pageOrder": [
+    "pg_exec_overview",
+    "pg_products_promotions",
+    "pg_stores_customers"
+  ],
+  "activePageName": "pg_exec_overview"
+}
