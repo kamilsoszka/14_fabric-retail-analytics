@@ -21,31 +21,31 @@ NOTEBOOK_PATHS = sorted(ROOT.glob("*.Notebook/notebook-content.py"))
     params=NOTEBOOK_PATHS,
     ids=lambda path: path.parent.name,
 )
-def notebook_text(request: pytest.FixtureRequest) -> str:
+def notebook_text(request):
     return request.param.read_text(encoding="utf-8-sig")
 
 
-def test_required_notebooks_present() -> None:
+def test_required_notebooks_present():
     actual_names = {path.parent.name for path in NOTEBOOK_PATHS}
     missing = REQUIRED_NOTEBOOKS - actual_names
 
     assert not missing, f"Missing required notebooks: {sorted(missing)}"
 
 
-def test_notebooks_present() -> None:
+def test_notebooks_present():
     assert NOTEBOOK_PATHS, "No Fabric notebooks found"
 
 
-def test_fabric_prologue(notebook_text: str) -> None:
+def test_fabric_prologue(notebook_text):
     assert notebook_text.lstrip().startswith("# Fabric notebook source")
     assert "# META {" in notebook_text[:2000]
 
 
-def test_python_syntax(notebook_text: str) -> None:
+def test_python_syntax(notebook_text):
     ast.parse(notebook_text)
 
 
-def test_no_forbidden_patterns(notebook_text: str) -> None:
+def test_no_forbidden_patterns(notebook_text):
     lowered = notebook_text.lower()
     assert "getpass" not in lowered
     assert "input(" not in lowered
