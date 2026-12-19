@@ -47,6 +47,7 @@ def test_python_syntax(notebook_text):
 
 def test_no_forbidden_patterns(notebook_text):
     lowered = notebook_text.lower()
+
     assert "getpass" not in lowered
     assert "input(" not in lowered
     assert "bearer " not in lowered
