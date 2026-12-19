@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "retail-fabric-analytics"
+version = "0.1.0"
+description = "Retail Analytics in Microsoft Fabric - synthetic 10M-row sales, Medallion Lakehouse, Direct Lake semantic model, PBIR report."
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[project.optional-dependencies]
+dev = ["ruff>=0.6", "pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+extend-exclude = [".venv", ".venv-*", "*.Report", "*.SemanticModel", "*.Notebook", "*.Lakehouse", "*.Warehouse", "*.DataPipeline"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
