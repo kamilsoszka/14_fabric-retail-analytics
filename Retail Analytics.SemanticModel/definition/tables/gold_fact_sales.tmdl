@@ -1,0 +1,285 @@
+table gold_fact_sales
+	lineageTag: 2377d681-9634-a6fa-9ae8-0489a90ff255
+	sourceLineageTag: [dbo].[gold_fact_sales]
+
+	column sales_id
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		lineageTag: 02884332-71c6-471b-fe3d-b975d5a6e413
+		sourceLineageTag: sales_id
+		summarizeBy: none
+		sourceColumn: sales_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bf943a03-4e04-aba1-0ace-02e84ffd057e
+		sourceLineageTag: date_key
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c38a31ca-26a4-94fe-7f4d-e6bc3a029ad2
+		sourceLineageTag: product_id
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 47e7a158-90d5-7375-78fe-2d8d08d82a50
+		sourceLineageTag: customer_id
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 30edd690-5366-a913-01ba-a19a795901d6
+		sourceLineageTag: store_id
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column promo_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5b0683fd-87ef-9430-a54b-3d2de4f33f00
+		sourceLineageTag: promo_id
+		summarizeBy: none
+		sourceColumn: promo_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column qty
+		dataType: int64
+		formatString: 0
+		lineageTag: 458545d7-819e-cd87-a8f8-c0de5e4e397b
+		sourceLineageTag: qty
+		summarizeBy: sum
+		sourceColumn: qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: double
+		lineageTag: 60b7b549-e4af-01ff-99ba-5c798b041734
+		sourceLineageTag: unit_price
+		summarizeBy: none
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+	column tax_rate
+		dataType: double
+		lineageTag: bf8f0340-2c02-d26e-c408-e826b0da2a89
+		sourceLineageTag: tax_rate
+		summarizeBy: none
+		sourceColumn: tax_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column net_amount
+		dataType: double
+		lineageTag: c199c2cd-b6c4-e0a6-724f-aceb613e7236
+		sourceLineageTag: net_amount
+		summarizeBy: sum
+		sourceColumn: net_amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_method
+		dataType: string
+		lineageTag: 492bee2e-7d2c-2ef7-410f-7e3091a12b2a
+		sourceLineageTag: payment_method
+		summarizeBy: none
+		sourceColumn: payment_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel
+		dataType: string
+		lineageTag: 2dc4f625-e766-a583-24e9-c354b35ca894
+		sourceLineageTag: channel
+		summarizeBy: none
+		sourceColumn: channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column gross_value
+		dataType: double
+		lineageTag: 9ac9cc44-3e4f-2fe6-e702-a3d37ad21f25
+		sourceLineageTag: gross_value
+		summarizeBy: sum
+		sourceColumn: gross_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column discount_amount
+		dataType: double
+		lineageTag: d738c62d-14e0-fd91-ae39-d8ec575e212b
+		sourceLineageTag: discount_amount
+		summarizeBy: sum
+		sourceColumn: discount_amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column tax_amount
+		dataType: double
+		lineageTag: d2583405-c3ce-5ca0-bbaa-2097be2c6d1d
+		sourceLineageTag: tax_amount
+		summarizeBy: sum
+		sourceColumn: tax_amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column ship_cost
+		dataType: double
+		lineageTag: f9076fc4-eac9-f2b8-a415-31a9300be5a4
+		sourceLineageTag: ship_cost
+		summarizeBy: sum
+		sourceColumn: ship_cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_return
+		dataType: int64
+		formatString: 0
+		lineageTag: 731c3109-f7fd-5775-e360-72206e8dfbf5
+		sourceLineageTag: is_return
+		summarizeBy: none
+		sourceColumn: is_return
+
+		annotation SummarizationSetBy = Automatic
+
+	column ship_weight
+		dataType: double
+		lineageTag: fc9d3bc8-ae6a-2a6b-0dba-46e11e29d908
+		sourceLineageTag: ship_weight
+		summarizeBy: sum
+		sourceColumn: ship_weight
+
+		annotation SummarizationSetBy = Automatic
+
+	column discount_applied
+		dataType: int64
+		formatString: 0
+		lineageTag: 645ecfbd-fba5-f7b8-89ef-270949f3d8a3
+		sourceLineageTag: discount_applied
+		summarizeBy: none
+		sourceColumn: discount_applied
+
+		annotation SummarizationSetBy = Automatic
+
+	column return_reason
+		dataType: string
+		lineageTag: 8e5d5bc5-7376-4a00-e0a8-4b9ad965cdfb
+		sourceLineageTag: return_reason
+		summarizeBy: none
+		sourceColumn: return_reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_days
+		dataType: int64
+		formatString: 0
+		lineageTag: b9c2f757-8359-bf32-bead-f76591a11051
+		sourceLineageTag: delivery_days
+		summarizeBy: none
+		sourceColumn: delivery_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column hour
+		dataType: int64
+		formatString: 0
+		lineageTag: 7fd5ed86-1198-5734-78d3-3994aa446f8a
+		sourceLineageTag: hour
+		summarizeBy: none
+		sourceColumn: hour
+
+		annotation SummarizationSetBy = Automatic
+
+	column _ingested_at_utc
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 437e9f04-edd7-cd0c-12ae-1dd10fd057af
+		sourceLineageTag: _ingested_at_utc
+		summarizeBy: none
+		sourceColumn: _ingested_at_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	column _ingestion_run_id
+		dataType: string
+		isHidden
+		lineageTag: bed5934a-bcdb-0340-90ca-75a71c5fc576
+		sourceLineageTag: _ingestion_run_id
+		summarizeBy: none
+		sourceColumn: _ingestion_run_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_return_flag
+		dataType: boolean
+		lineageTag: 5597ab69-d101-fd58-1f09-247b1ff9c05f
+		sourceLineageTag: is_return_flag
+		summarizeBy: none
+		sourceColumn: is_return_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_promo
+		dataType: boolean
+		lineageTag: 5e58142c-372a-46e3-3aba-1b7231b667dc
+		sourceLineageTag: has_promo
+		summarizeBy: none
+		sourceColumn: has_promo
+
+		annotation SummarizationSetBy = Automatic
+
+	column net_amount_abs
+		dataType: double
+		lineageTag: 9408649f-8bb8-cc73-ba5d-78d6a56fa52e
+		sourceLineageTag: net_amount_abs
+		summarizeBy: sum
+		sourceColumn: net_amount_abs
+
+		annotation SummarizationSetBy = Automatic
+
+	column _gold_built_at_utc
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: feb409a9-a904-e2ef-bfe8-72687e63e405
+		sourceLineageTag: _gold_built_at_utc
+		summarizeBy: none
+		sourceColumn: _gold_built_at_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gold_fact_sales = entity
+		mode: directLake
+		source
+			entityName: gold_fact_sales
+			schemaName: dbo
+			expressionSource: 'DirectLake - lh_retail_analytics'

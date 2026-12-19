@@ -1,0 +1,19 @@
+relationship 8365d55f-d89d-d0f9-1811-12e635c77e77
+	fromColumn: gold_fact_sales.date_key
+	toColumn: gold_dim_date.date_key
+
+relationship 06ab9829-b2c7-4c1d-67a0-32d11cb2bd21
+	fromColumn: gold_fact_sales.product_id
+	toColumn: gold_dim_product.product_id
+
+relationship 95f56f54-38a4-d1d2-4a10-eb6e3da09d29
+	fromColumn: gold_fact_sales.customer_id
+	toColumn: gold_dim_customer.customer_id
+
+relationship b88bc1a8-3e73-8d6d-0faa-1c5ce4328517
+	fromColumn: gold_fact_sales.store_id
+	toColumn: gold_dim_store.store_id
+
+relationship 90b685b2-3a51-f716-ac74-b59fa2372f6b
+	fromColumn: gold_fact_sales.promo_id
+	toColumn: gold_dim_promotion.promo_id

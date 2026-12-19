@@ -1,0 +1,271 @@
+table gold_dim_product
+	lineageTag: 7d1aa025-a64b-9858-619a-2e411eb5f585
+	sourceLineageTag: [dbo].[gold_dim_product]
+
+	column product_id
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		lineageTag: a19b22a4-0566-4dc7-5ca2-a1cf950445d6
+		sourceLineageTag: product_id
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		lineageTag: f8cf8c3d-8441-7dd7-2b14-9e0551b7ad9c
+		sourceLineageTag: product_name
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 4f4b0d8b-402f-5ec8-483a-965ce7834f94
+		sourceLineageTag: category
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column brand
+		dataType: string
+		lineageTag: 58aa2263-50c1-0723-bfef-1763b9ac2618
+		sourceLineageTag: brand
+		summarizeBy: none
+		sourceColumn: brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_cost
+		dataType: double
+		lineageTag: 92dd76ac-8f3c-cc19-dbf9-3264e35a59d1
+		sourceLineageTag: unit_cost
+		summarizeBy: none
+		sourceColumn: unit_cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: double
+		lineageTag: 12feafb5-19b0-a6b8-f113-738b56feda44
+		sourceLineageTag: unit_price
+		summarizeBy: none
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+	column margin_pct
+		dataType: double
+		lineageTag: 41c4d6f2-d0cb-b913-340f-4b6bb2cfb979
+		sourceLineageTag: margin_pct
+		summarizeBy: none
+		sourceColumn: margin_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column weight_kg
+		dataType: double
+		lineageTag: 281728d3-bcc1-c95f-fce9-4dc2f70fe075
+		sourceLineageTag: weight_kg
+		summarizeBy: none
+		sourceColumn: weight_kg
+
+		annotation SummarizationSetBy = Automatic
+
+	column color
+		dataType: string
+		lineageTag: 8009c392-89ed-2eed-b31d-18f5fc55815e
+		sourceLineageTag: color
+		summarizeBy: none
+		sourceColumn: color
+
+		annotation SummarizationSetBy = Automatic
+
+	column material
+		dataType: string
+		lineageTag: e58dedab-ea7a-726f-c9e5-888f8df5acc1
+		sourceLineageTag: material
+		summarizeBy: none
+		sourceColumn: material
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_id
+		dataType: int64
+		formatString: 0
+		lineageTag: b8eb552b-f00c-e4a0-3084-b71f4cd99e14
+		sourceLineageTag: supplier_id
+		summarizeBy: none
+		sourceColumn: supplier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_active
+		dataType: int64
+		formatString: 0
+		lineageTag: d6bf39fd-d415-ebf0-7fb3-4d15fc44ee1b
+		sourceLineageTag: is_active
+		summarizeBy: none
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	column min_stock
+		dataType: int64
+		formatString: 0
+		lineageTag: 181e69b1-a9cf-2215-ea85-0993890403ec
+		sourceLineageTag: min_stock
+		summarizeBy: none
+		sourceColumn: min_stock
+
+		annotation SummarizationSetBy = Automatic
+
+	column tax_rate
+		dataType: double
+		lineageTag: a6e903d9-007d-9a41-9176-74eafd442713
+		sourceLineageTag: tax_rate
+		summarizeBy: none
+		sourceColumn: tax_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_warranty
+		dataType: int64
+		formatString: 0
+		lineageTag: fa3ae001-d7de-c324-087e-c6d3e86935e0
+		sourceLineageTag: has_warranty
+		summarizeBy: none
+		sourceColumn: has_warranty
+
+		annotation SummarizationSetBy = Automatic
+
+	column eco_friendly
+		dataType: int64
+		formatString: 0
+		lineageTag: 291f8df9-289f-4b9f-38ed-f7879712969e
+		sourceLineageTag: eco_friendly
+		summarizeBy: none
+		sourceColumn: eco_friendly
+
+		annotation SummarizationSetBy = Automatic
+
+	column seasonality_factor
+		dataType: double
+		lineageTag: 0a1ef210-5255-a03f-f0cb-bf0cf7741476
+		sourceLineageTag: seasonality_factor
+		summarizeBy: none
+		sourceColumn: seasonality_factor
+
+		annotation SummarizationSetBy = Automatic
+
+	column warranty_months
+		dataType: int64
+		formatString: 0
+		lineageTag: c83c6824-de03-c02b-d8cd-22c037a10c31
+		sourceLineageTag: warranty_months
+		summarizeBy: none
+		sourceColumn: warranty_months
+
+		annotation SummarizationSetBy = Automatic
+
+	column eco_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 69d9d0de-1cab-e2dd-6606-40c635f1048e
+		sourceLineageTag: eco_score
+		summarizeBy: none
+		sourceColumn: eco_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column release_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 4fd98e6a-d228-60e5-8c69-45ab33ff7278
+		sourceLineageTag: release_year
+		summarizeBy: none
+		sourceColumn: release_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column sku_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 18020616-2a71-924f-06e1-2c9011aa8c49
+		sourceLineageTag: sku_count
+		summarizeBy: none
+		sourceColumn: sku_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_discontinued
+		dataType: int64
+		formatString: 0
+		lineageTag: 1252446b-14b5-b0bd-e352-cc40b3ca6d68
+		sourceLineageTag: is_discontinued
+		summarizeBy: none
+		sourceColumn: is_discontinued
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_rating
+		dataType: double
+		lineageTag: 8909f0ce-25e2-6b74-0948-9ad5a81dc60d
+		sourceLineageTag: product_rating
+		summarizeBy: none
+		sourceColumn: product_rating
+
+		annotation SummarizationSetBy = Automatic
+
+	column stock_status
+		dataType: string
+		lineageTag: b458f7e4-6b0b-29d5-35fb-4df58457b158
+		sourceLineageTag: stock_status
+		summarizeBy: none
+		sourceColumn: stock_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column _ingested_at_utc
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 14788b2d-c5a5-ca36-e991-d26c67784107
+		sourceLineageTag: _ingested_at_utc
+		summarizeBy: none
+		sourceColumn: _ingested_at_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	column _ingestion_run_id
+		dataType: string
+		isHidden
+		lineageTag: 5da55c17-377d-3b27-4e74-7c8cdaafc066
+		sourceLineageTag: _ingestion_run_id
+		summarizeBy: none
+		sourceColumn: _ingestion_run_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column _gold_built_at_utc
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: ce999918-6b6f-0852-d980-0b3bc50f097a
+		sourceLineageTag: _gold_built_at_utc
+		summarizeBy: none
+		sourceColumn: _gold_built_at_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gold_dim_product = entity
+		mode: directLake
+		source
+			entityName: gold_dim_product
+			schemaName: dbo
+			expressionSource: 'DirectLake - lh_retail_analytics'

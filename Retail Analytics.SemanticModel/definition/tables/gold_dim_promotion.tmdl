@@ -1,0 +1,204 @@
+table gold_dim_promotion
+	lineageTag: 9022e016-d8a5-53ce-c240-fb03147ac935
+	sourceLineageTag: [dbo].[gold_dim_promotion]
+
+	column promo_id
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		lineageTag: fad59779-9cd0-7e54-605d-b4d8baf6e34d
+		sourceLineageTag: promo_id
+		summarizeBy: none
+		sourceColumn: promo_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column promo_name
+		dataType: string
+		lineageTag: e54a06b3-dbcb-92b5-588f-4c7442bfb4a6
+		sourceLineageTag: promo_name
+		summarizeBy: none
+		sourceColumn: promo_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column discount_pct
+		dataType: double
+		lineageTag: 12eba1d6-2641-4cf2-d1a0-17cce9980723
+		sourceLineageTag: discount_pct
+		summarizeBy: none
+		sourceColumn: discount_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column discount_fixed
+		dataType: double
+		lineageTag: 3ed1e78f-1c1a-5ef9-3ed7-2b7b731496a1
+		sourceLineageTag: discount_fixed
+		summarizeBy: none
+		sourceColumn: discount_fixed
+
+		annotation SummarizationSetBy = Automatic
+
+	column promo_type
+		dataType: string
+		lineageTag: e5fe58ed-74d7-4076-81ab-473fe28c99ae
+		sourceLineageTag: promo_type
+		summarizeBy: none
+		sourceColumn: promo_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_active
+		dataType: int64
+		formatString: 0
+		lineageTag: 98597c1c-a201-6e21-37e4-824cff7e89ae
+		sourceLineageTag: is_active
+		summarizeBy: none
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	column min_spend
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ffc2094-de7d-ffc0-d9c8-31647ca03405
+		sourceLineageTag: min_spend
+		summarizeBy: none
+		sourceColumn: min_spend
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel
+		dataType: string
+		lineageTag: 57575fa6-2891-298e-a685-d3ce566557eb
+		sourceLineageTag: channel
+		summarizeBy: none
+		sourceColumn: channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column budget
+		dataType: double
+		lineageTag: 45e80342-9fbf-c4d6-95cb-25c8f8ba2b56
+		sourceLineageTag: budget
+		summarizeBy: none
+		sourceColumn: budget
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6c4cb540-52a2-f3d3-9d91-bfcb1499a290
+		sourceLineageTag: start_date
+		summarizeBy: none
+		sourceColumn: start_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column end_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8fb6efa5-7a1c-f1aa-39dc-db244a0e729b
+		sourceLineageTag: end_date
+		summarizeBy: none
+		sourceColumn: end_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column target_audience
+		dataType: string
+		lineageTag: 26412e6e-dd6b-03d2-f9b3-10f6d43347da
+		sourceLineageTag: target_audience
+		summarizeBy: none
+		sourceColumn: target_audience
+
+		annotation SummarizationSetBy = Automatic
+
+	column max_discount_cap
+		dataType: double
+		lineageTag: e0e2fc06-9bb8-b81f-0280-845e523527e6
+		sourceLineageTag: max_discount_cap
+		summarizeBy: none
+		sourceColumn: max_discount_cap
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_stackable
+		dataType: int64
+		formatString: 0
+		lineageTag: d05fcb84-9f49-54d3-480e-e839aede0247
+		sourceLineageTag: is_stackable
+		summarizeBy: none
+		sourceColumn: is_stackable
+
+		annotation SummarizationSetBy = Automatic
+
+	column redemption_rate
+		dataType: double
+		lineageTag: a3c68738-e643-f89b-eda7-0c17135acfb2
+		sourceLineageTag: redemption_rate
+		summarizeBy: none
+		sourceColumn: redemption_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column code_required
+		dataType: int64
+		formatString: 0
+		lineageTag: e50a7012-57b4-e322-22f7-a2dbdcb23bb8
+		sourceLineageTag: code_required
+		summarizeBy: none
+		sourceColumn: code_required
+
+		annotation SummarizationSetBy = Automatic
+
+	column promo_uplift_factor
+		dataType: double
+		lineageTag: b64646d2-6489-e5d0-098f-6a499699e795
+		sourceLineageTag: promo_uplift_factor
+		summarizeBy: none
+		sourceColumn: promo_uplift_factor
+
+		annotation SummarizationSetBy = Automatic
+
+	column _ingested_at_utc
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 6ad0a7b1-153b-f883-2241-c50eaf42d07a
+		sourceLineageTag: _ingested_at_utc
+		summarizeBy: none
+		sourceColumn: _ingested_at_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	column _ingestion_run_id
+		dataType: string
+		isHidden
+		lineageTag: 1bb0a55f-6706-564b-4eac-ddaa9545a3cd
+		sourceLineageTag: _ingestion_run_id
+		summarizeBy: none
+		sourceColumn: _ingestion_run_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column _gold_built_at_utc
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 37968b81-1e8e-d296-f423-02149381bdab
+		sourceLineageTag: _gold_built_at_utc
+		summarizeBy: none
+		sourceColumn: _gold_built_at_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gold_dim_promotion = entity
+		mode: directLake
+		source
+			entityName: gold_dim_promotion
+			schemaName: dbo
+			expressionSource: 'DirectLake - lh_retail_analytics'

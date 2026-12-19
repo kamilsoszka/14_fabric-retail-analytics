@@ -1,0 +1,259 @@
+table gold_dim_customer
+	lineageTag: 98479520-d954-897d-540f-31c0e9fc3b79
+	sourceLineageTag: [dbo].[gold_dim_customer]
+
+	column customer_id
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		lineageTag: f686566c-0a0b-aacc-58bd-0620b6961925
+		sourceLineageTag: customer_id
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_name
+		dataType: string
+		lineageTag: 2e5a7de8-5b90-1ca0-b8ed-67e5b61c87ab
+		sourceLineageTag: full_name
+		summarizeBy: none
+		sourceColumn: full_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column email_address
+		dataType: string
+		lineageTag: 94f347eb-083c-c31a-a8b9-01de42df65ac
+		sourceLineageTag: email_address
+		summarizeBy: none
+		sourceColumn: email_address
+
+		annotation SummarizationSetBy = Automatic
+
+	column age
+		dataType: int64
+		formatString: 0
+		lineageTag: bb910319-8d90-4573-de02-2613361e2fcc
+		sourceLineageTag: age
+		summarizeBy: none
+		sourceColumn: age
+
+		annotation SummarizationSetBy = Automatic
+
+	column gender
+		dataType: string
+		lineageTag: 8d773974-49d5-8fcb-dabd-03b2ca0be0ce
+		sourceLineageTag: gender
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 7388787f-44b4-8427-35fa-21f904610353
+		sourceLineageTag: city
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column loyalty_tier
+		dataType: string
+		lineageTag: 2e9f7d31-99a2-acf0-afdf-be591c746f25
+		sourceLineageTag: loyalty_tier
+		summarizeBy: none
+		sourceColumn: loyalty_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column loyalty_points
+		dataType: int64
+		formatString: 0
+		lineageTag: 3f7d53b1-f9b6-fb41-78cc-278961f68301
+		sourceLineageTag: loyalty_points
+		summarizeBy: none
+		sourceColumn: loyalty_points
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_active
+		dataType: int64
+		formatString: 0
+		lineageTag: d3833751-8f27-3692-3f9b-97180af03023
+		sourceLineageTag: is_active
+		summarizeBy: none
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	column preferred_language
+		dataType: string
+		lineageTag: 69d6b922-cdc1-a1c1-44ac-36b5718ab775
+		sourceLineageTag: preferred_language
+		summarizeBy: none
+		sourceColumn: preferred_language
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_spend
+		dataType: double
+		lineageTag: 07e15ac1-e829-5f43-fd38-7766dc6c6a1d
+		sourceLineageTag: total_spend
+		summarizeBy: none
+		sourceColumn: total_spend
+
+		annotation SummarizationSetBy = Automatic
+
+	column registration_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0301c33e-d6d4-e852-8bb3-940dede8b951
+		sourceLineageTag: registration_date
+		summarizeBy: none
+		sourceColumn: registration_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column annual_income
+		dataType: double
+		lineageTag: 1ce5f55b-47e8-00a6-2d29-d999d57d8ca9
+		sourceLineageTag: annual_income
+		summarizeBy: none
+		sourceColumn: annual_income
+
+		annotation SummarizationSetBy = Automatic
+
+	column income_bracket
+		dataType: string
+		lineageTag: e19ae4a1-2edd-10b9-6c15-d47db3e553cd
+		sourceLineageTag: income_bracket
+		summarizeBy: none
+		sourceColumn: income_bracket
+
+		annotation SummarizationSetBy = Automatic
+
+	column education_level
+		dataType: string
+		lineageTag: cbe8d3e9-8ff9-2db8-413a-a454e9cb6015
+		sourceLineageTag: education_level
+		summarizeBy: none
+		sourceColumn: education_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column marital_status
+		dataType: string
+		lineageTag: d44dfab2-78ae-139e-135e-7ffaa7f844a2
+		sourceLineageTag: marital_status
+		summarizeBy: none
+		sourceColumn: marital_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column children_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 2a3ef5e2-e2e8-77ea-7bb4-5e3a75f9804a
+		sourceLineageTag: children_count
+		summarizeBy: none
+		sourceColumn: children_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column loyalty_segment
+		dataType: string
+		lineageTag: 5f01e3fc-7446-64b4-79ac-79bf08efd6c3
+		sourceLineageTag: loyalty_segment
+		summarizeBy: none
+		sourceColumn: loyalty_segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column satisfaction_score
+		dataType: double
+		lineageTag: 3ed617d5-db13-8f9e-d160-69b9dfc1ee80
+		sourceLineageTag: satisfaction_score
+		summarizeBy: none
+		sourceColumn: satisfaction_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_since_last_purchase
+		dataType: int64
+		formatString: 0
+		lineageTag: 5d76216f-ef95-1706-9da2-e2a64fa50263
+		sourceLineageTag: days_since_last_purchase
+		summarizeBy: none
+		sourceColumn: days_since_last_purchase
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_subscription
+		dataType: int64
+		formatString: 0
+		lineageTag: c12e2228-8a1c-a918-7cb0-f0ff0bb8cfe2
+		sourceLineageTag: has_subscription
+		summarizeBy: none
+		sourceColumn: has_subscription
+
+		annotation SummarizationSetBy = Automatic
+
+	column preferred_contact_method
+		dataType: string
+		lineageTag: 7a3b9c2e-2b2a-23d6-28a5-fd59b0ce6b25
+		sourceLineageTag: preferred_contact_method
+		summarizeBy: none
+		sourceColumn: preferred_contact_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column spend_multiplier
+		dataType: double
+		lineageTag: c1616535-7f06-2a77-a274-e3d0a26c1911
+		sourceLineageTag: spend_multiplier
+		summarizeBy: none
+		sourceColumn: spend_multiplier
+
+		annotation SummarizationSetBy = Automatic
+
+	column _ingested_at_utc
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: e2cc5f1d-a47f-393e-677d-c5a65108dfa6
+		sourceLineageTag: _ingested_at_utc
+		summarizeBy: none
+		sourceColumn: _ingested_at_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	column _ingestion_run_id
+		dataType: string
+		isHidden
+		lineageTag: 223de88e-05af-cb0d-b078-147458caef04
+		sourceLineageTag: _ingestion_run_id
+		summarizeBy: none
+		sourceColumn: _ingestion_run_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column _gold_built_at_utc
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: ec5c7635-0781-441a-14dd-662eb3c0c8ce
+		sourceLineageTag: _gold_built_at_utc
+		summarizeBy: none
+		sourceColumn: _gold_built_at_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gold_dim_customer = entity
+		mode: directLake
+		source
+			entityName: gold_dim_customer
+			schemaName: dbo
+			expressionSource: 'DirectLake - lh_retail_analytics'

@@ -1,0 +1,206 @@
+table gold_dim_store
+	lineageTag: 938acc15-069e-f03e-805d-088b4add53d3
+	sourceLineageTag: [dbo].[gold_dim_store]
+
+	column store_id
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		lineageTag: cf09887e-b02e-cd4a-05df-db730c08d4ca
+		sourceLineageTag: store_id
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_name
+		dataType: string
+		lineageTag: c7a02c1a-28c8-b88c-5cb0-5f3980bed81b
+		sourceLineageTag: store_name
+		summarizeBy: none
+		sourceColumn: store_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 17ce40b8-5dc9-2562-62a7-535141ab5f35
+		sourceLineageTag: city
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_type
+		dataType: string
+		lineageTag: f0fdf751-ee30-7c66-c892-02b28cdc2e05
+		sourceLineageTag: store_type
+		summarizeBy: none
+		sourceColumn: store_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column staff_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 5e555b87-f9d2-3ef2-54ce-1d6277070c64
+		sourceLineageTag: staff_count
+		summarizeBy: none
+		sourceColumn: staff_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column size_m2
+		dataType: int64
+		formatString: 0
+		lineageTag: d421910f-b0c3-388a-2f8e-7be6797cc9c7
+		sourceLineageTag: size_m2
+		summarizeBy: none
+		sourceColumn: size_m2
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_cafe
+		dataType: int64
+		formatString: 0
+		lineageTag: d62e399f-4a99-f9a3-4e28-3fa9b29ea3f6
+		sourceLineageTag: has_cafe
+		summarizeBy: none
+		sourceColumn: has_cafe
+
+		annotation SummarizationSetBy = Automatic
+
+	column opening_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 8f2377ab-eb1a-6c53-c588-011a95327628
+		sourceLineageTag: opening_year
+		summarizeBy: none
+		sourceColumn: opening_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 7d7e0ba6-a81e-741f-0a09-e67df4cef314
+		sourceLineageTag: region
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column renovation_year
+		dataType: int64
+		formatString: 0
+		lineageTag: e8a3efd8-b2ec-aa83-72d6-35ff24f4a63b
+		sourceLineageTag: renovation_year
+		summarizeBy: none
+		sourceColumn: renovation_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column parking_spots
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f41b729-2fdc-2a60-27eb-00263b15bf82
+		sourceLineageTag: parking_spots
+		summarizeBy: none
+		sourceColumn: parking_spots
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_rating
+		dataType: double
+		lineageTag: b2860df3-c3b0-92d5-9340-3932a1335093
+		sourceLineageTag: store_rating
+		summarizeBy: none
+		sourceColumn: store_rating
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_delivery_service
+		dataType: int64
+		formatString: 0
+		lineageTag: f8a0baef-29e3-0ef1-00fa-4d21f810e3b9
+		sourceLineageTag: has_delivery_service
+		summarizeBy: none
+		sourceColumn: has_delivery_service
+
+		annotation SummarizationSetBy = Automatic
+
+	column floor_number
+		dataType: int64
+		formatString: 0
+		lineageTag: a47a7303-d7d9-2aef-2e91-7cd5430502df
+		sourceLineageTag: floor_number
+		summarizeBy: none
+		sourceColumn: floor_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column distance_to_city_center_km
+		dataType: double
+		lineageTag: 50dfb752-a2c6-e66a-90ee-7331d7c582b2
+		sourceLineageTag: distance_to_city_center_km
+		summarizeBy: none
+		sourceColumn: distance_to_city_center_km
+
+		annotation SummarizationSetBy = Automatic
+
+	column annual_rent_cost
+		dataType: double
+		lineageTag: 82f72f95-2b8c-7ac5-3c46-821e13c99f00
+		sourceLineageTag: annual_rent_cost
+		summarizeBy: none
+		sourceColumn: annual_rent_cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_size_multiplier
+		dataType: double
+		lineageTag: 9ccbc068-e59e-ae23-11cb-4fd0bafb1185
+		sourceLineageTag: store_size_multiplier
+		summarizeBy: none
+		sourceColumn: store_size_multiplier
+
+		annotation SummarizationSetBy = Automatic
+
+	column _ingested_at_utc
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: d89d95de-a0b5-3bc4-a3dd-8cd7b0d2cdc6
+		sourceLineageTag: _ingested_at_utc
+		summarizeBy: none
+		sourceColumn: _ingested_at_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	column _ingestion_run_id
+		dataType: string
+		isHidden
+		lineageTag: 2f0a2325-b5d7-85b0-70e7-78e64ff30646
+		sourceLineageTag: _ingestion_run_id
+		summarizeBy: none
+		sourceColumn: _ingestion_run_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column _gold_built_at_utc
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 08e283f4-2fc2-a077-cb5a-97508d93388d
+		sourceLineageTag: _gold_built_at_utc
+		summarizeBy: none
+		sourceColumn: _gold_built_at_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gold_dim_store = entity
+		mode: directLake
+		source
+			entityName: gold_dim_store
+			schemaName: dbo
+			expressionSource: 'DirectLake - lh_retail_analytics'

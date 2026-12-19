@@ -1,0 +1,216 @@
+table gold_dim_date
+	lineageTag: 2f637e95-f023-f848-c2c4-f010f8619b18
+	sourceLineageTag: [dbo].[gold_dim_date]
+	dataCategory: Time
+
+	column date_key
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		lineageTag: 5c93cb95-355c-bcd8-de52-64196cc9dbec
+		sourceLineageTag: date_key
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1b6675d0-85b6-c1e7-9a79-e9336a747ae6
+		sourceLineageTag: full_date
+		summarizeBy: none
+		sourceColumn: full_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: abbe48f0-00f2-10a8-fd18-5cdea61734d9
+		sourceLineageTag: year
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter_number
+		dataType: int64
+		formatString: 0
+		lineageTag: c049a8e0-7330-02c2-bd62-44823cd1855f
+		sourceLineageTag: quarter_number
+		summarizeBy: none
+		sourceColumn: quarter_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter_name
+		dataType: string
+		lineageTag: 2d9bdbab-05d8-f603-6aa2-4355e0752d6b
+		sourceLineageTag: quarter_name
+		summarizeBy: none
+		sourceColumn: quarter_name
+		sortByColumn: quarter_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 00707844-f792-8de7-c59b-9d22c9ebca7e
+		sourceLineageTag: month_number
+		summarizeBy: none
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: b53abdbb-5f00-1915-2d24-8dc9171d3c8f
+		sourceLineageTag: month_name
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column weekday_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 535af216-48df-9554-acdd-a631e26d4cd9
+		sourceLineageTag: weekday_number
+		summarizeBy: none
+		sourceColumn: weekday_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column weekday_name
+		dataType: string
+		lineageTag: 96c6f05f-5702-b605-0f40-ce55e04a835f
+		sourceLineageTag: weekday_name
+		summarizeBy: none
+		sourceColumn: weekday_name
+		sortByColumn: weekday_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_weekend
+		dataType: int64
+		formatString: 0
+		lineageTag: 5857a474-36f5-c9d5-057d-f53e46f04dd7
+		sourceLineageTag: is_weekend
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_month
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9f4339b8-b29c-e77b-4b6f-eab7031d7361
+		sourceLineageTag: year_month
+		summarizeBy: none
+		sourceColumn: year_month
+		sortByColumn: year_month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: a78f4aac-bf27-8c31-51d5-032cca52b006
+		sourceLineageTag: year_month_number
+		summarizeBy: none
+		sourceColumn: year_month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_quarter
+		dataType: string
+		lineageTag: db0e7d9a-60b3-09bf-11af-35a4a9dfe0bc
+		sourceLineageTag: year_quarter
+		summarizeBy: none
+		sourceColumn: year_quarter
+		sortByColumn: year_quarter_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_quarter_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 55a60205-ac1f-ab3b-52a2-8a6321ee50c9
+		sourceLineageTag: year_quarter_number
+		summarizeBy: none
+		sourceColumn: year_quarter_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_week
+		dataType: string
+		lineageTag: fbb1fc5f-2f23-2be9-cee5-056bc16a2c63
+		sourceLineageTag: year_week
+		summarizeBy: none
+		sourceColumn: year_week
+		sortByColumn: year_week_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_week_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 4dfeb9f8-ee1f-c91b-dd16-054078fd4e35
+		sourceLineageTag: year_week_number
+		summarizeBy: none
+		sourceColumn: year_week_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_holiday
+		dataType: int64
+		formatString: 0
+		lineageTag: d55dca93-7d87-088e-b226-9a0ad4fe7b16
+		sourceLineageTag: is_holiday
+		summarizeBy: none
+		sourceColumn: is_holiday
+
+		annotation SummarizationSetBy = Automatic
+
+	column _ingested_at_utc
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 21528e9d-55a7-eba0-3b5b-feaa8e2cdf0e
+		sourceLineageTag: _ingested_at_utc
+		summarizeBy: none
+		sourceColumn: _ingested_at_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	column _ingestion_run_id
+		dataType: string
+		isHidden
+		lineageTag: 1a61c27a-1519-41fe-8865-8b466b2f583e
+		sourceLineageTag: _ingestion_run_id
+		summarizeBy: none
+		sourceColumn: _ingestion_run_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column _gold_built_at_utc
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 18ce91a6-f48d-7fef-ec67-2c8d3b89b682
+		sourceLineageTag: _gold_built_at_utc
+		summarizeBy: none
+		sourceColumn: _gold_built_at_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gold_dim_date = entity
+		mode: directLake
+		source
+			entityName: gold_dim_date
+			schemaName: dbo
+			expressionSource: 'DirectLake - lh_retail_analytics'
