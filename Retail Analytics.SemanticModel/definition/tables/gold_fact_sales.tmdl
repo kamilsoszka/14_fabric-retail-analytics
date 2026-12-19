@@ -83,7 +83,7 @@ table gold_fact_sales
 		dataType: double
 		lineageTag: 60b7b549-e4af-01ff-99ba-5c798b041734
 		sourceLineageTag: unit_price
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: unit_price
 
 		annotation SummarizationSetBy = Automatic
@@ -92,7 +92,7 @@ table gold_fact_sales
 		dataType: double
 		lineageTag: bf8f0340-2c02-d26e-c408-e826b0da2a89
 		sourceLineageTag: tax_rate
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: tax_rate
 
 		annotation SummarizationSetBy = Automatic
@@ -165,7 +165,7 @@ table gold_fact_sales
 		formatString: 0
 		lineageTag: 731c3109-f7fd-5775-e360-72206e8dfbf5
 		sourceLineageTag: is_return
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: is_return
 
 		annotation SummarizationSetBy = Automatic
@@ -184,7 +184,7 @@ table gold_fact_sales
 		formatString: 0
 		lineageTag: 645ecfbd-fba5-f7b8-89ef-270949f3d8a3
 		sourceLineageTag: discount_applied
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: discount_applied
 
 		annotation SummarizationSetBy = Automatic
@@ -203,7 +203,7 @@ table gold_fact_sales
 		formatString: 0
 		lineageTag: b9c2f757-8359-bf32-bead-f76591a11051
 		sourceLineageTag: delivery_days
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: delivery_days
 
 		annotation SummarizationSetBy = Automatic
@@ -213,7 +213,7 @@ table gold_fact_sales
 		formatString: 0
 		lineageTag: 7fd5ed86-1198-5734-78d3-3994aa446f8a
 		sourceLineageTag: hour
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: hour
 
 		annotation SummarizationSetBy = Automatic

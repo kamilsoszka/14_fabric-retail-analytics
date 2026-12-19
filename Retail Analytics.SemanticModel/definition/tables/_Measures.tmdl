@@ -1,150 +1,105 @@
 table _Measures
 	lineageTag: 66032ea1-6fbc-19b4-4351-493c4c225760
 
-	measure 'Total Sales' = SUM ( gold_fact_sales[net_amount] )
+	measure 'Total Sales' = SUM(gold_fact_sales[net_amount])
 		formatString: \$#,0.00
-		displayFolder: 01_Core_Metrics
+		displayFolder: 01_Core
 		lineageTag: fdbe47fb-84c1-2af0-b246-77c9a2db37da
 
-	measure 'Total Quantity' = SUM ( gold_fact_sales[qty] )
+	measure 'Total Quantity' = SUM(gold_fact_sales[qty])
 		formatString: #,0
-		displayFolder: 01_Core_Metrics
+		displayFolder: 01_Core
 		lineageTag: 6d904245-722b-7416-989e-629eea5b6c5b
 
-	measure 'Gross Revenue' = SUM ( gold_fact_sales[gross_value] )
+	measure 'Gross Revenue' = SUM(gold_fact_sales[gross_value])
 		formatString: \$#,0.00
-		displayFolder: 01_Core_Metrics
+		displayFolder: 01_Core
 		lineageTag: d9d6a143-47a3-a14c-2f34-6f3b8a00207f
 
-	measure 'Total Discount' = SUM ( gold_fact_sales[discount_amount] )
+	measure 'Total Discount' = SUM(gold_fact_sales[discount_amount])
 		formatString: \$#,0.00
-		displayFolder: 01_Core_Metrics
+		displayFolder: 01_Core
 		lineageTag: a0b69a78-5a6b-d6bb-00ee-64b7205adaf7
 
-	measure 'Total Tax' = SUM ( gold_fact_sales[tax_amount] )
+	measure 'Total Tax' = SUM(gold_fact_sales[tax_amount])
 		formatString: \$#,0.00
-		displayFolder: 01_Core_Metrics
+		displayFolder: 01_Core
 		lineageTag: 16cd931f-9357-49c1-f5e8-7dd4e92eddf1
 
-	measure 'Total Shipping Cost' = SUM ( gold_fact_sales[ship_cost] )
+	measure 'Total Shipping Cost' = SUM(gold_fact_sales[ship_cost])
 		formatString: \$#,0.00
-		displayFolder: 01_Core_Metrics
+		displayFolder: 01_Core
 		lineageTag: a5a9f217-aac3-68ac-b227-1ca77d930bd6
 
-	measure 'Total Orders' = DISTINCTCOUNT ( gold_fact_sales[sales_id] )
+	measure 'Total Orders' = DISTINCTCOUNT(gold_fact_sales[sales_id])
 		formatString: #,0
-		displayFolder: 01_Core_Metrics
+		displayFolder: 01_Core
 		lineageTag: f41fcc2e-f085-5e9b-f3e1-205eb9e1a68e
 
-	measure 'Average Order Value' = DIVIDE ( [Total Sales], [Total Orders] )
+	measure 'Average Order Value' = DIVIDE([Total Sales],[Total Orders])
 		formatString: \$#,0.00
 		displayFolder: 02_Operational
 		lineageTag: d957cfc4-6c3c-0978-bcb9-61110d166ab7
 
-	measure 'Average Quantity per Order' = DIVIDE ( [Total Quantity], [Total Orders] )
+	measure 'Average Quantity per Order' = DIVIDE([Total Quantity],[Total Orders])
 		formatString: #,0.00
 		displayFolder: 02_Operational
 		lineageTag: 53c3a38e-a4a7-fd56-0838-436925806309
 
-	measure 'Average Unit Price' = AVERAGE ( gold_fact_sales[unit_price] )
-		formatString: \$#,0.00
-		displayFolder: 02_Operational
-		lineageTag: 3dda8b37-1c4e-a6ce-7d9b-02f9c7336bb4
-
-	measure 'Returned Orders' = CALCULATE ( [Total Orders], gold_fact_sales[is_return_flag] = TRUE () )
+	measure 'Returned Orders' = CALCULATE([Total Orders],gold_fact_sales[is_return_flag]=TRUE())
 		formatString: #,0
 		displayFolder: 03_Returns
 		lineageTag: c75e66ae-2a81-b008-364e-152b86dfee9a
 
-	measure 'Returned Amount' = CALCULATE ( [Total Sales], gold_fact_sales[is_return_flag] = TRUE () )
-		formatString: \$#,0.00
-		displayFolder: 03_Returns
-		lineageTag: fad2ad2e-6097-e8e3-f438-833ccfedc194
-
-	measure 'Return Rate' = DIVIDE ( [Returned Orders], [Total Orders] )
+	measure 'Return Rate' = DIVIDE([Returned Orders],[Total Orders])
 		formatString: 0.00%
 		displayFolder: 03_Returns
 		lineageTag: 34c16d48-e33f-7aa6-535b-f317d6469574
 
-	measure 'Promo Sales' = CALCULATE ( [Total Sales], gold_fact_sales[has_promo] = TRUE () )
+	measure 'Promo Sales' = CALCULATE([Total Sales],gold_fact_sales[has_promo]=TRUE())
 		formatString: \$#,0.00
 		displayFolder: 04_Promotions
 		lineageTag: a0b1a091-e983-fdca-1113-def619fc2abf
 
-	measure 'Promo Share %' = DIVIDE ( [Promo Sales], [Total Sales] )
-		formatString: 0.00%
-		displayFolder: 04_Promotions
-		lineageTag: 83636c97-045a-4d6d-436b-db2b4a7480a8
-
-	measure 'Active Customers' = DISTINCTCOUNT ( gold_fact_sales[customer_id] )
+	measure 'Active Customers' = DISTINCTCOUNT(gold_fact_sales[customer_id])
 		formatString: #,0
-		displayFolder: 05_Customers_Stores
+		displayFolder: 05_Customers
 		lineageTag: 552afb6f-9fe0-9eee-9a69-4e0349d987c7
 
-	measure 'Average Sales per Customer' = DIVIDE ( [Total Sales], [Active Customers] )
-		formatString: \$#,0.00
-		displayFolder: 05_Customers_Stores
-		lineageTag: 4cc21adf-f4a7-8cc4-90cf-377802dc627c
-
-	measure 'Active Stores' = DISTINCTCOUNT ( gold_fact_sales[store_id] )
+	measure 'Active Stores' = DISTINCTCOUNT(gold_fact_sales[store_id])
 		formatString: #,0
-		displayFolder: 05_Customers_Stores
+		displayFolder: 05_Customers
 		lineageTag: 61ca087f-32f5-44d4-8bad-b1b59e945e00
 
-	measure 'Average Sales per Store' = DIVIDE ( [Total Sales], [Active Stores] )
+	measure 'Average Sales per Store' = DIVIDE([Total Sales],[Active Stores])
 		formatString: \$#,0.00
-		displayFolder: 05_Customers_Stores
+		displayFolder: 05_Customers
 		lineageTag: 4b660409-d10b-df0a-420d-5f825985fb8f
 
-	measure 'Products Sold' = DISTINCTCOUNT ( gold_fact_sales[product_id] )
-		formatString: #,0
-		displayFolder: 05_Customers_Stores
-		lineageTag: 4bab37d3-c641-1466-19f3-b359c6bb1f01
-
-	measure 'Sales MTD' = CALCULATE ( [Total Sales], DATESMTD ( gold_dim_date[full_date] ) )
+	measure 'Sales MTD' = CALCULATE([Total Sales],DATESMTD(gold_dim_date[full_date]))
 		formatString: \$#,0.00
 		displayFolder: 06_Time_Intelligence
 		lineageTag: 4e09cc0d-e98b-1a2b-9953-0e53ad828d1c
 
-	measure 'Sales YTD' = CALCULATE ( [Total Sales], DATESYTD ( gold_dim_date[full_date] ) )
+	measure 'Sales YTD' = CALCULATE([Total Sales],DATESYTD(gold_dim_date[full_date]))
 		formatString: \$#,0.00
 		displayFolder: 06_Time_Intelligence
 		lineageTag: 21448b51-8f78-1816-2286-898bcd7f333a
 
-	measure 'Sales Previous Month' = CALCULATE ( [Total Sales], DATEADD ( gold_dim_date[full_date], -1, MONTH ) )
+	measure 'Sales Previous Month' = CALCULATE([Total Sales],DATEADD(gold_dim_date[full_date],-1,MONTH))
 		formatString: \$#,0.00
 		displayFolder: 06_Time_Intelligence
 		lineageTag: 5de154f8-5f4e-a360-cafb-39d79d849df7
 
-	measure 'Sales MoM Change' = VAR CurrentSales = [Total Sales] VAR PreviousSales = [Sales Previous Month] RETURN IF ( NOT ISBLANK ( PreviousSales ), CurrentSales - PreviousSales )
-		formatString: \$#,0.00
-		displayFolder: 06_Time_Intelligence
-		lineageTag: 54e35f81-8f5f-0c68-2bcb-9c3c42a67941
-
-	measure 'Sales MoM Change %' = VAR CurrentSales = [Total Sales] VAR PreviousSales = [Sales Previous Month] RETURN DIVIDE ( CurrentSales - PreviousSales, PreviousSales )
+	measure 'Sales MoM Change %' = DIVIDE([Total Sales]-[Sales Previous Month],[Sales Previous Month])
 		formatString: 0.00%
 		displayFolder: 06_Time_Intelligence
 		lineageTag: 45dbb3ab-5b0b-0801-b979-24e93582ccf0
 
-	measure 'Sales Previous Year' = CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( gold_dim_date[full_date] ) )
-		formatString: \$#,0.00
-		displayFolder: 06_Time_Intelligence
-		lineageTag: e37c5bb0-21dd-760b-1d3c-38a66f62d744
-
-	measure 'Sales YoY Change %' = VAR CurrentSales = [Total Sales] VAR PreviousYearSales = [Sales Previous Year] RETURN DIVIDE ( CurrentSales - PreviousYearSales, PreviousYearSales )
-		formatString: 0.00%
-		displayFolder: 06_Time_Intelligence
-		lineageTag: 1968f0f3-81fa-18d4-49c5-8a0f89734bfb
-
-	measure 'Store Rank by Sales' = IF ( HASONEVALUE ( gold_dim_store[store_name] ) && NOT ISBLANK ( [Total Sales] ), RANKX ( ALLSELECTED ( gold_dim_store[store_name] ), [Total Sales], , DESC, DENSE ) )
+	measure 'Store Rank by Sales' = IF(HASONEVALUE(gold_dim_store[store_name]) && NOT ISBLANK([Total Sales]),RANKX(ALLSELECTED(gold_dim_store[store_name]),[Total Sales],,DESC,DENSE))
 		formatString: #,0
 		displayFolder: 07_Rankings
 		lineageTag: 1dcf0ffa-9c60-204e-e8f3-4523ee257f6d
-
-	measure 'Product Rank by Sales' = IF ( HASONEVALUE ( gold_dim_product[product_name] ) && NOT ISBLANK ( [Total Sales] ), RANKX ( ALLSELECTED ( gold_dim_product[product_name] ), [Total Sales], , DESC, DENSE ) )
-		formatString: #,0
-		displayFolder: 07_Rankings
-		lineageTag: f8b48e32-1dae-e166-b1e3-950cdb16be0b
 
 	column Value
 		isHidden

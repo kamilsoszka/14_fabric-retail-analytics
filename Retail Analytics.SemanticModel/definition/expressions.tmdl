@@ -1,8 +1,8 @@
 expression 'DirectLake - lh_retail_analytics' =
-		let
-		    Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/b85d97c5-08ab-42b5-9e80-4671a289527f/ce6fc4bd-f164-428d-b754-5c9e2aab0ffc", [HierarchicalNavigation=true])
-		in
-		    Source
-	lineageTag: 63973cd3-ad7c-cf2c-8d5d-ce94b215f683
+	let
+		Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/b85d97c5-08ab-42b5-9e80-4671a289527f/ce6fc4bd-f164-428d-b754-5c9e2aab0ffc", [HierarchicalNavigation=true])
+	in
+		Source
+	lineageTag: 8d1dc3c6-6043-3f28-9282-debc4dba780a
 
 	annotation PBI_IncludeFutureArtifacts = False
