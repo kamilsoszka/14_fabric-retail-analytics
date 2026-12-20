@@ -95,4 +95,4 @@ log_df = spark.createDataFrame(
 )
 log_df = log_df.withColumn("recorded_at_utc", F.lit(NOW).cast("timestamp"))
 log_df.write.format("delta").mode("append").saveAsTable("etl_run_log")
-print("etl_run_log updated (gold)")
+print("etl_run_log updated (gold)"
