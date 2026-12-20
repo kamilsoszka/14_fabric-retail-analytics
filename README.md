@@ -9,17 +9,19 @@
 
 An end-to-end Microsoft Fabric project on a synthetic retail dataset (~10 million sales rows): a PySpark Medallion
 Lakehouse (Bronze → Silver → Gold) with a data-quality quarantine, a Direct Lake star-schema semantic model with
-20 DAX measures, and a 3-page Power BI report that is generated as code (PBIR) from a notebook.
+20 DAX measures, an end-to-end Fabric Data Pipeline, and a 3-page Power BI report generated as code (PBIR) from a
+notebook.
 
 The Bronze, Silver and Gold notebooks are **executed in CI** on a local Spark session against a small dataset with
-injected defects (NULL keys, duplicates, orphan foreign keys), together with a contract test that checks the semantic
-model against the pipeline and the report.
+injected defects (NULL keys, duplicates, orphan foreign keys), together with contract tests for the semantic model,
+report visuals, and the synthetic data generator.
 
 ![Retail Analytics — Executive Overview](docs/images/page-1-executive-overview.png)
 
 > [!NOTE]
-> All data is synthetic. The CSV files are generated outside this repository (the generator is not included); the
-> [input contract](#input-contract) below describes exactly what the pipeline expects.
+> All data is synthetic. Use [`scripts/generate_retail_data.py`](scripts/generate_retail_data.py) to reproduce the six
+> CSV files (~10M sales rows by default, or pass `--sales-rows` for smaller runs) matching the
+> [input contract](#input-contract) below.
 
 ---
 
@@ -41,24 +43,28 @@ The three report pages are built around four business questions (all numbers com
 
 ```mermaid
 flowchart LR
-    CSV["Synthetic CSV files<br/>Files/raw (6 files)"] --> B["01_bronze_ingest<br/>6 bronze_* Delta tables"]
+    GEN["scripts/generate_retail_data.py<br/>Python stdlib generator"] --> CSV["Synthetic CSV files<br/>Files/raw (6 files)"]
+    CSV --> B["01_bronze_ingest<br/>6 bronze_* Delta tables"]
     B --> S["02_silver_dq<br/>null keys, duplicates, FK checks"]
     S --> Q[("dq_quarantine")]
     S --> G["03_gold_model<br/>5 dimensions + gold_fact_sales"]
     B -.-> L[("etl_run_log")]
     S -.-> L
     G -.-> L
-    G --> M["Retail Analytics<br/>Direct Lake semantic model"]
+    G --> M["Retail Analytics<br/>Direct Lake semantic model<br/>(refreshed by Data Pipeline)"]
     M --> R["Retail Analytics Dashboard<br/>3-page PBIR report"]
     N["03_nb_report_builder<br/>Fabric REST API"] -.-> R
 ```
 
-| Layer | Notebook | Output tables | What it does |
+| Layer | Item | Output tables | What it does |
 |---|---|---|---|
+| Orchestration | Fabric Data Pipeline | — | Chains `01_bronze_ingest` → `02_silver_dq` → `03_gold_model` → Direct Lake semantic model refresh |
 | Bronze | `01_bronze_ingest` | `bronze_stores`, `bronze_products`, `bronze_promotions`, `bronze_customers`, `bronze_dates`, `bronze_sales` | Reads the CSVs, adds `_ingested_at_utc` and `_ingestion_run_id`, validates key columns, writes Delta (full refresh) |
 | Silver | `02_silver_dq` | `silver_*` (6 tables), `dq_quarantine` | Quarantines NULL keys, duplicates and orphan foreign keys; publishes only valid rows |
 | Gold | `03_gold_model` | `gold_dim_store`, `gold_dim_product`, `gold_dim_promotion`, `gold_dim_customer`, `gold_dim_date`, `gold_fact_sales` | Checks key uniqueness, derives `is_return_flag`, `has_promo`, `net_amount_abs`, publishes the star schema |
-| Monitoring | all three | `etl_run_log` | One row per table and run: row count, source, run id, layer, UTC timestamp |
+| Monitoring | all three notebooks | `etl_run_log` | One row per table and run: row count, source, run id, layer, UTC timestamp |
+
+![Fabric Data Pipeline run](docs/images/data-pipeline.png)
 
 ---
 
@@ -91,10 +97,12 @@ Direct Lake over the Gold tables, star schema, 5 active many-to-one relationship
 | `gold_dim_store` | `store_id` |
 | `gold_dim_promotion` | `promo_id` |
 
-![Semantic model — relationships](docs/images/semantic-model-relationships.png)
+Model hardening: `discourageImplicitMeasures` is enabled at model level, Auto Date/Time is disabled, and all keys and
+raw numeric columns on `gold_fact_sales` are hidden with `summarizeBy: none`, leaving only descriptive attributes
+(`channel`, `payment_method`, `return_reason`, `is_return_flag`, `has_promo`) and the 20 governed measures in
+`_Measures` (definitions in [`_Measures.tmdl`](Retail%20Analytics.SemanticModel/definition/tables/_Measures.tmdl)).
 
-All 20 measures live in the `_Measures` table (definitions in
-[`_Measures.tmdl`](Retail%20Analytics.SemanticModel/definition/tables/_Measures.tmdl)):
+![Semantic model — relationships](docs/images/semantic-model-relationships.png)
 
 | Folder | Measures |
 |---|---|
@@ -105,6 +113,15 @@ All 20 measures live in the `_Measures` table (definitions in
 | 05_Customers | Active Customers, Active Stores, Average Sales per Store |
 | 06_Time_Intelligence | Sales MTD, Sales YTD, Sales Previous Month, Sales MoM Change % |
 | 07_Rankings | Store Rank by Sales |
+
+### Measure definitions & accounting conventions
+
+- **`Gross Revenue`** (`SUM(gross_value)`): pre-discount, pre-tax item value (`qty * unit_price`), net of returns.
+- **`Total Sales`** (`SUM(net_amount)`): **tax-inclusive** net sales after discounts and returns, excluding shipping
+  (`net_amount ≈ gross_value - discount_amount + tax_amount`). Because effective tax (~20%, `$324.6M`) exceeds
+  discounts (`$47.2M`), `Total Sales` (`$1.91B`) is higher than `Gross Revenue` (`$1.64B`).
+- **Returns:** stored as negative amounts in `net_amount` (already netted out of `Total Sales`); `net_amount_abs` holds
+  the absolute magnitude where unsigned volume comparisons are needed.
 
 ### DAX export
 
@@ -145,14 +162,15 @@ Top store cities, sales by day of week, loyalty tiers, orders by store type, cus
 GitHub Actions (`.github/workflows/ci.yml`) runs on every push and pull request:
 
 1. **Lint:** `ruff check` and `ruff format --check`.
-2. **Tests (42):**
+2. **Tests (45):**
 
 | Suite | Tests | What it proves |
 |---|---:|---|
 | `test_pipeline_local.py` | 12 | Runs the real Bronze, Silver and Gold notebook code on local Spark with injected defects: quarantine counts per rule, final row counts in `etl_run_log`, Gold flags, key-contract failures, re-runnability |
-| `test_semantic_model_contract.py` | 13 | Expected tables and relationships, Auto Date/Time off, fact columns exist, fact foreign keys hidden and not summarized, every measure has a format string and references existing columns, report visuals only use fields that exist in the model (the report checks are skipped when the `.Report` folder is absent) |
+| `test_semantic_model_contract.py` | 14 | Expected tables and relationships, Auto Date/Time off, `discourageImplicitMeasures` set as a model property, fact keys and raw numeric columns hidden and `summarizeBy: none`, every measure has a format string and references existing columns, report visuals only use fields that exist in the model (the report checks are skipped when the `.Report` folder is absent) |
 | `test_notebooks.py` | 14 | Notebook structure, syntax, no secrets |
 | `test_repo_hygiene.py` | 3 | Required files, no `.pbix` or cache artifacts |
+| `test_data_generator.py` | 2 | Reproducibility (`--seed`), exact 6-file CSV column contract matching TMDL and `SALES_SCHEMA`, unique PKs, `promo_id = 0` present, and 100% FK referential integrity |
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
@@ -162,7 +180,7 @@ pytest -q
 ```
 
 > Locally, Delta is replaced by Parquet (no extra JARs needed), so the tests verify the transformation logic, not Delta
-> specifics. Running the notebooks inside Fabric is a manual step.
+> specifics. Running the Fabric Data Pipeline and notebooks inside Fabric is a manual step.
 
 ---
 
@@ -170,8 +188,9 @@ pytest -q
 
 - **Source:** synthetic retail CSVs (stores, products, promotions, customers, dates, sales), ~10M sales rows at
   production scale.
-- **Generator:** not included in this repository; the files were produced outside Git and uploaded to `Files/raw` in
-  the Lakehouse.
+- **Generator:** [`scripts/generate_retail_data.py`](scripts/generate_retail_data.py) (zero external dependencies; Python
+  standard library only). Run `python scripts/generate_retail_data.py --output-dir ./data/raw` for the full 10M-row
+  dataset, or pass `--sales-rows 10000` for quick experiments.
 - **Synthetic disclosure:** every metric in the report is derived from synthetic data and is not a real business
   result.
 
@@ -179,11 +198,11 @@ pytest -q
 
 | File | Key column | Notes |
 |---|---|---|
-| `stores.csv` | `store_id` | schema inferred |
-| `products.csv` | `product_id` | schema inferred |
-| `promotions.csv` | `promo_id` | `promo_id = 0` means "sale without a promotion" |
-| `customers.csv` | `customer_id` | schema inferred |
-| `dates.csv` | `date_key` | `yyyymmdd` integer |
+| `stores.csv` | `store_id` | 17 columns; schema inferred |
+| `products.csv` | `product_id` | 24 columns; schema inferred |
+| `promotions.csv` | `promo_id` | 17 columns; `promo_id = 0` means "sale without a promotion" |
+| `customers.csv` | `customer_id` | 23 columns; schema inferred |
+| `dates.csv` | `date_key` | 17 columns; `yyyymmdd` integer |
 | `sales.csv` | `sales_id` | explicit 22-column schema (see `SALES_SCHEMA` in `01_bronze_ingest`) |
 
 ---
@@ -191,24 +210,22 @@ pytest -q
 ## Run it in Fabric
 
 1. Create a workspace and connect it to this repository (**Git integration → Update all**).
-2. Upload the six CSV files to `Files/raw` in `lh_retail_analytics` (see the input contract above).
-3. Run the notebooks in order: `01_bronze_ingest` → `02_silver_dq` → `03_gold_model`.
-4. Refresh the `Retail Analytics` semantic model.
-5. Open `03_nb_report_builder`, check `SEMANTIC_MODEL_NAME` and `REPORT_NAME` in section 1 and run it; open the report.
+2. Generate the six CSV files (`python scripts/generate_retail_data.py`) and upload them to `Files/raw` in
+   `lh_retail_analytics` (see the input contract above).
+3. Run the Fabric Data Pipeline (executes `01_bronze_ingest` → `02_silver_dq` → `03_gold_model` and refreshes the
+   `Retail Analytics` Direct Lake semantic model), or run those three notebooks manually in order and refresh the model.
+4. Open `03_nb_report_builder`, check `SEMANTIC_MODEL_NAME` and `REPORT_NAME` in section 1 and run it; open the report.
 
 ---
 
 ## Known limitations
 
-- **Manual orchestration:** the notebooks are run one after another by hand; there is no Fabric Data Pipeline item.
 - **Dimension schemas are inferred:** only the key columns are validated; `sales.csv` has an explicit schema.
 - **Bronze is a full refresh,** not an incremental load.
 - **No business-rule validation of amounts** (for example sign conventions of returns); Silver validates keys and
   foreign keys only.
-- **Raw fact columns remain visible:** foreign keys are hidden, but raw numeric fact columns are still exposed to report
-  authors.
-- **Fabric itself is not exercised by CI:** pipeline execution, Direct Lake refresh and report deployment are manual.
-- **The data generator is not part of the repository.**
+- **Fabric itself is not exercised by CI:** Data Pipeline execution, Direct Lake refresh and report deployment run in
+  Fabric rather than GitHub Actions.
 
 ---
 
@@ -223,11 +240,13 @@ pytest -q
 ├── Retail Analytics.SemanticModel/           # Direct Lake TMDL model (20 measures)
 ├── Retail Analytics Dashboard.Report/        # 3-page PBIR report
 ├── lh_retail_analytics.Lakehouse/            # Lakehouse definition
+├── scripts/
+│   └── generate_retail_data.py               # Reproducible stdlib CSV data generator (~10M rows)
 ├── docs/
 │   ├── dax/retail_analytics.dax              # DAX Studio export (measures + KPI queries)
-│   └── images/                               # report, model and DAX Studio screenshots
+│   └── images/                               # pipeline, report, model and DAX Studio screenshots
 ├── src/retail_analytics/                     # package metadata
-├── tests/                                    # 42 tests (pipeline, model contract, notebooks, hygiene)
+├── tests/                                    # 45 tests (pipeline, model contract, generator, notebooks, hygiene)
 ├── pyproject.toml
 ├── SECURITY.md
 └── LICENSE
