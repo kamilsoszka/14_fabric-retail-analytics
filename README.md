@@ -82,6 +82,8 @@ Retail Analytics.SemanticModel/definition/tables/_Measures.tmdl).
 A DAX Studio-ready export (all measures + ready-to-run EVALUATE queries for the report KPIs) is committed at
 docs/dax/retail_analytics.dax.
 
+![DAX Studio export](docs/images/dax_studio.png)
+
 Folder	Measures
 01_Core	Total Sales, Total Quantity, Gross Revenue, Total Discount, Total Tax, Total Shipping Cost, Total Orders
 02_Operational	Average Order Value, Average Quantity per Order
@@ -99,15 +101,15 @@ Executive Overview	KPI cards, quarterly sales vs average order value, top catego
 Products & Promotions	Top brands, category sales vs return rate, promotion types, product leaderboard	docs/images/page-2-products-promotions.png
 Stores & Customers	Top store cities, sales by day of week, loyalty tiers, orders by store type, customer leaderboard	docs/images/page-3-stores-customers.png
 Report screenshots
-https://docs/images/page-1-executive-overview.png
+docs/images/page-1-executive-overview.png
 
-https://docs/images/page-2-products-promotions.png
+docs/images/page-2-products-promotions.png
 
-https://docs/images/page-3-stores-customers.png
+docs/images/page-3-stores-customers.png
 
 Model view:
 
-https://docs/images/semantic-model-relationships.png
+docs/images/semantic-model-relationships.png
 
 Testing & CI
 GitHub Actions (.github/workflows/ci.yml) runs on every push and pull request:
@@ -194,6 +196,7 @@ text
 ├── tests/                                    # 38 tests (pipeline, model contract, notebooks, hygiene)
 ├── docs/images/                              # report and model screenshots
 ├── docs/dax/retail_analytics.dax             # DAX Studio export (measures + KPI queries)
+
 ├── pyproject.toml
 ├── SECURITY.md
 └── LICENSE
