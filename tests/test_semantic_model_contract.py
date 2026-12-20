@@ -27,16 +27,35 @@ EXPECTED_TABLES = {
 }
 
 FACT_FK_COLUMNS = {"date_key", "product_id", "customer_id", "store_id", "promo_id"}
-FACT_REQUIRED_COLUMNS = FACT_FK_COLUMNS | {
-    "sales_id",
+FACT_RAW_NUMERIC_COLUMNS = {
     "qty",
+    "unit_price",
+    "tax_rate",
     "net_amount",
     "gross_value",
     "discount_amount",
     "tax_amount",
     "ship_cost",
     "is_return",
+    "ship_weight",
+    "discount_applied",
+    "delivery_days",
+    "hour",
+    "net_amount_abs",
 }
+FACT_REQUIRED_COLUMNS = (
+    FACT_FK_COLUMNS
+    | {
+        "sales_id",
+        "qty",
+        "net_amount",
+        "gross_value",
+        "discount_amount",
+        "tax_amount",
+        "ship_cost",
+        "is_return",
+    }
+)
 
 
 def _tmdl_files() -> list[Path]:
@@ -59,12 +78,21 @@ def _model_text() -> str:
     return path.read_text(encoding="utf-8")
 
 
+def _fact_column_block(fact_text: str, col: str) -> str:
+    pattern = rf"column {re.escape(col)}\b.*?(?=\n\s+(?:column|partition)\b|\Z)"
+    match = re.search(pattern, fact_text, re.DOTALL)
+    assert match, f"gold_fact_sales column {col} block not found"
+    return match.group(0)
+
+
 # --- Tables & files ------------------------------------------------------
 
 
 def test_expected_tmdl_tables_present():
     names = {p.stem for p in _tmdl_files()}
-    assert names == EXPECTED_TABLES, f"missing: {EXPECTED_TABLES - names}, extra: {names - EXPECTED_TABLES}"
+    assert names == EXPECTED_TABLES, (
+        f"missing: {EXPECTED_TABLES - names}, extra: {names - EXPECTED_TABLES}"
+    )
 
 
 def test_model_references_every_table():
@@ -73,7 +101,7 @@ def test_model_references_every_table():
         assert f"ref table {table}" in text, f"{table} not referenced in model.tmdl"
 
 
-# --- Model-level annotations --------------------------------------------
+# --- Model-level properties & annotations --------------------------------
 
 
 def test_auto_date_time_disabled():
@@ -85,12 +113,15 @@ def test_direct_lake_source_declared():
     assert "DirectLake" in text or "Direct Lake" in text or "lh_retail_analytics" in text
 
 
-def test_discourage_implicit_measures_present():
-    """Either in model.tmdl (annotation) or in a queryGroup/table property."""
-    combined = _model_text()
-    for path in _tmdl_files():
-        combined += path.read_text(encoding="utf-8")
-    assert "discourageImplicitMeasures" in combined or "DiscourageImplicitMeasures" in combined
+def test_discourage_implicit_measures_enabled():
+    """Verify discourageImplicitMeasures is set as a model property, not an annotation."""
+    text = _model_text()
+    assert re.search(r"^\s+discourageImplicitMeasures\s*$", text, re.MULTILINE), (
+        "model.tmdl must set the `discourageImplicitMeasures` model property"
+    )
+    assert not re.search(r"^\s+annotation\s+discourageImplicitMeasures\b", text, re.MULTILINE), (
+        "remove redundant `annotation discourageImplicitMeasures` from model.tmdl"
+    )
 
 
 # --- Fact table columns -------------------------------------------------
@@ -99,17 +130,29 @@ def test_discourage_implicit_measures_present():
 def test_fact_has_required_columns():
     text = _read_table("gold_fact_sales")
     for col in FACT_REQUIRED_COLUMNS:
-        assert re.search(rf"^\s+column {re.escape(col)}\b", text, re.MULTILINE), f"gold_fact_sales missing column {col}"
+        assert re.search(rf"^\s+column {re.escape(col)}\b", text, re.MULTILINE), (
+            f"gold_fact_sales missing column {col}"
+        )
 
 
 def test_fact_fk_columns_are_hidden_and_not_summarized():
     text = _read_table("gold_fact_sales")
-    for col in FACT_FK_COLUMNS:
-        pattern = rf"column {re.escape(col)}.*?(?=\n\s+column |\Z)"
-        block = re.search(pattern, text, re.DOTALL)
-        assert block, f"gold_fact_sales column {col} block not found"
-        body = block.group(0)
+    for col in sorted(FACT_FK_COLUMNS | {"sales_id"}):
+        body = _fact_column_block(text, col)
+        assert re.search(r"^\s+isHidden\s*$", body, re.MULTILINE), f"{col} must be hidden"
         assert "summarizeBy: none" in body, f"{col} must have summarizeBy: none"
+
+
+def test_fact_raw_numeric_columns_are_hidden_and_not_summarized():
+    text = _read_table("gold_fact_sales")
+    for col in sorted(FACT_RAW_NUMERIC_COLUMNS):
+        body = _fact_column_block(text, col)
+        assert re.search(r"^\s+isHidden\s*$", body, re.MULTILINE), (
+            f"raw numeric fact column {col} must be hidden"
+        )
+        assert "summarizeBy: none" in body, (
+            f"raw numeric fact column {col} must have summarizeBy: none"
+        )
 
 
 # --- Measures -----------------------------------------------------------
@@ -131,13 +174,15 @@ def test_measures_table_has_expected_measures():
 
 
 def test_measures_reference_existing_columns():
-    """Every SUM(table[col]) / DISTINCTCOUNT(...) referenced by a measure must exist in some TMDL table."""
+    """Every SUM(table[col]) / DISTINCTCOUNT(...) referenced by a measure must exist in TMDL."""
     measures = _read_table("_Measures")
     refs = re.findall(r"(\w+)\[([^\]]+)\]", measures)
     all_columns = {}
     for path in _tmdl_files():
         table = path.stem
-        cols = set(re.findall(r"^\s+column (\S+)", path.read_text(encoding="utf-8"), re.MULTILINE))
+        cols = set(
+            re.findall(r"^\s+column (\S+)", path.read_text(encoding="utf-8"), re.MULTILINE)
+        )
         all_columns[table] = cols
     for table, col in refs:
         assert table in all_columns, f"measure references unknown table: {table}"
@@ -177,14 +222,16 @@ def _report_visual_files() -> list[Path]:
 
 
 def test_report_visuals_reference_model_fields():
-    """Every visual's data query must reference a table[column] or measure that exists in the model."""
+    """Every visual query must reference a table[column] or measure that exists in the model."""
     visuals = _report_visual_files()
     if not visuals:
         pytest.skip("no visual.json files in report")
 
     all_columns: dict[str, set[str]] = {}
     for path in _tmdl_files():
-        all_columns[path.stem] = set(re.findall(r"^\s+column (\S+)", path.read_text(encoding="utf-8"), re.MULTILINE))
+        all_columns[path.stem] = set(
+            re.findall(r"^\s+column (\S+)", path.read_text(encoding="utf-8"), re.MULTILINE)
+        )
     measure_names = set(re.findall(r"measure '([^']+)'", _read_table("_Measures")))
 
     missing: list[str] = []
@@ -192,9 +239,8 @@ def test_report_visuals_reference_model_fields():
         data = json.loads(vp.read_text(encoding="utf-8"))
         payload = json.dumps(data)
         for table, field in re.findall(r'"([A-Za-z_][\w]*)\.([A-Za-z_][\w]*)"', payload):
-            if table in all_columns:
-                if field not in all_columns[table] and field not in measure_names:
-                    missing.append(f"{vp.name}: {table}.{field}")
+            if table in all_columns and field not in all_columns[table] and field not in measure_names:
+                missing.append(f"{vp.name}: {table}.{field}")
     assert not missing, "visuals reference fields missing from model:\n" + "\n".join(missing[:20])
 
 
