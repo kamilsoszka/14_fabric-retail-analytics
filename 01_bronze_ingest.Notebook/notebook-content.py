@@ -26,7 +26,7 @@ import uuid
 from datetime import datetime, timezone
 
 from pyspark.sql import functions as F
-from pyspark.sql.types import DoubleType, IntegerType, StringType, StructField, StructType
+from pyspark.sql.types import DoubleType, IntegerType, LongType, ShortType, StringType, StructField, StructType
 
 RUN_ID = str(uuid.uuid4())
 NOW = datetime.now(timezone.utc)
@@ -59,14 +59,27 @@ SALES_SCHEMA = StructType(
     ]
 )
 
+# source file, explicit schema (None = inferred), key columns that must exist and be integers
 TABLES = {
-    "stores": ("stores.csv", None),
-    "products": ("products.csv", None),
-    "promotions": ("promotions.csv", None),
-    "customers": ("customers.csv", None),
-    "dates": ("dates.csv", None),
-    "sales": ("sales.csv", SALES_SCHEMA),
+    "stores": ("stores.csv", None, ["store_id"]),
+    "products": ("products.csv", None, ["product_id"]),
+    "promotions": ("promotions.csv", None, ["promo_id"]),
+    "customers": ("customers.csv", None, ["customer_id"]),
+    "dates": ("dates.csv", None, ["date_key"]),
+    "sales": ("sales.csv", SALES_SCHEMA, ["sales_id"]),
 }
+
+INTEGER_TYPES = (ShortType, IntegerType, LongType)
+
+
+def check_key_contract(df, table, key_cols):
+    """Fail fast when a key column is missing or was inferred as a non-integer type."""
+    fields = {f.name: f.dataType for f in df.schema.fields}
+    for col in key_cols:
+        if col not in fields:
+            raise ValueError(f"{table}: key column '{col}' is missing in the source file")
+        if not isinstance(fields[col], INTEGER_TYPES):
+            raise ValueError(f"{table}: key column '{col}' must be an integer but was read as {fields[col].simpleString()}")
 
 # METADATA ********************
 
@@ -78,18 +91,24 @@ TABLES = {
 # CELL ********************
 
 ingest_summary = []
-for name, (fname, schema) in TABLES.items():
+
+for name, (fname, schema, key_cols) in TABLES.items():
     path = f"{RAW_DIR}/{fname}"
     reader = spark.read.option("header", "true").option("mode", "PERMISSIVE")
     if schema is not None:
         df = reader.schema(schema).csv(path)
     else:
         df = reader.option("inferSchema", "true").csv(path)
+
+    check_key_contract(df, name, key_cols)
+
     df = df.withColumn("_ingested_at_utc", F.lit(NOW).cast("timestamp"))
     df = df.withColumn("_ingestion_run_id", F.lit(RUN_ID))
+
     target = f"bronze_{name}"
     df.write.format("delta").mode("overwrite").option("overwriteSchema", "true").saveAsTable(target)
-    n = df.count()
+
+    n = spark.table(target).count()  # count the written table, not the CSV scan
     ingest_summary.append((target, n, path))
     print(f"{target}: {n} rows")
 
@@ -110,10 +129,9 @@ log_df = spark.createDataFrame(
     schema="table_name STRING, row_count BIGINT, source_path STRING, run_id STRING, layer STRING",
 )
 log_df = log_df.withColumn("recorded_at_utc", F.lit(NOW).cast("timestamp"))
-try:
-    log_df.write.format("delta").mode("append").saveAsTable("etl_run_log")
-except Exception:
-    log_df.write.format("delta").mode("overwrite").option("overwriteSchema", "true").saveAsTable("etl_run_log")
+
+# append creates the table on the first run; real errors (e.g. schema drift) must not be swallowed
+log_df.write.format("delta").mode("append").saveAsTable("etl_run_log")
 print("etl_run_log updated (bronze)")
 
 # METADATA ********************

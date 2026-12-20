@@ -30,26 +30,25 @@ from pyspark.sql import functions as F
 RUN_ID = str(uuid.uuid4())
 NOW = datetime.now(timezone.utc)
 
-# METADATA ********************
-
-# META {
-# META   "language": "python",
-# META   "language_group": "synapse_pyspark"
-# META }
-
-# CELL ********************
-
+# gold table -> (silver source, key column)
 DIM_MAP = {
-    "gold_dim_store": "silver_stores",
-    "gold_dim_product": "silver_products",
-    "gold_dim_promotion": "silver_promotions",
-    "gold_dim_customer": "silver_customers",
-    "gold_dim_date": "silver_dates",
+    "gold_dim_store": ("silver_stores", "store_id"),
+    "gold_dim_product": ("silver_products", "product_id"),
+    "gold_dim_promotion": ("silver_promotions", "promo_id"),
+    "gold_dim_customer": ("silver_customers", "customer_id"),
+    "gold_dim_date": ("silver_dates", "date_key"),
 }
-for gold, silver in DIM_MAP.items():
-    df = spark.table(silver).withColumn("_gold_built_at_utc", F.lit(NOW).cast("timestamp"))
-    df.write.format("delta").mode("overwrite").option("overwriteSchema", "true").saveAsTable(gold)
-    print(f"{gold}: {df.count()} rows")
+
+NO_PROMO_ID = 0  # sales.promo_id value that means "sale without a promotion"
+log_rows = []
+
+
+def require_unique_key(df, key_col, table):
+    total = df.count()
+    distinct = df.select(key_col).distinct().count()
+    if total != distinct:
+        raise ValueError(f"{table} grain violation: {total} rows, {distinct} distinct {key_col}")
+    return total
 
 # METADATA ********************
 
@@ -60,30 +59,36 @@ for gold, silver in DIM_MAP.items():
 
 # CELL ********************
 
-fact = spark.table("silver_sales")
+# dimensions: the key must be unique before the table is published to the semantic model
+for gold, (silver, key_col) in DIM_MAP.items():
+    df = spark.table(silver).withColumn("_gold_built_at_utc", F.lit(NOW).cast("timestamp"))
+    n = require_unique_key(df, key_col, gold)
+    df.write.format("delta").mode("overwrite").option("overwriteSchema", "true").saveAsTable(gold)
+    log_rows.append((gold, n, silver, RUN_ID, "gold"))
+    print(f"{gold}: {n} rows, key {key_col} unique")
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+# fact: one row per sales_id
 fact = (
-    fact.withColumn("is_return_flag", F.col("is_return").cast("boolean"))
-    .withColumn("has_promo", (F.col("promo_id") != 0).cast("boolean"))
+    spark.table("silver_sales")
+    .withColumn("is_return_flag", F.col("is_return").cast("boolean"))
+    .withColumn("has_promo", (F.col("promo_id") != NO_PROMO_ID).cast("boolean"))
     .withColumn("net_amount_abs", F.abs(F.col("net_amount")))
     .withColumn("_gold_built_at_utc", F.lit(NOW).cast("timestamp"))
 )
-total = fact.count()
-distinct = fact.select("sales_id").distinct().count()
-if total != distinct:
-    raise ValueError(f"gold_fact_sales grain violation: {total} rows, {distinct} distinct sales_id")
+total = require_unique_key(fact, "sales_id", "gold_fact_sales")
 fact.write.format("delta").mode("overwrite").option("overwriteSchema", "true").saveAsTable("gold_fact_sales")
+log_rows.append(("gold_fact_sales", total, "silver_sales", RUN_ID, "gold"))
 print(f"gold_fact_sales: {total} rows, grain OK")
 
-# METADATA ********************
-
-# META {
-# META   "language": "python",
-# META   "language_group": "synapse_pyspark"
-# META }
-
-# CELL ********************
-
-log_rows = [("gold_fact_sales", total, "silver_sales", RUN_ID, "gold")]
 log_df = spark.createDataFrame(
     log_rows,
     schema="table_name STRING, row_count BIGINT, source_path STRING, run_id STRING, layer STRING",
@@ -91,10 +96,3 @@ log_df = spark.createDataFrame(
 log_df = log_df.withColumn("recorded_at_utc", F.lit(NOW).cast("timestamp"))
 log_df.write.format("delta").mode("append").saveAsTable("etl_run_log")
 print("etl_run_log updated (gold)")
-
-# METADATA ********************
-
-# META {
-# META   "language": "python",
-# META   "language_group": "synapse_pyspark"
-# META }

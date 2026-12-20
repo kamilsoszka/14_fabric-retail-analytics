@@ -8,6 +8,8 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
+annotation discourageImplicitMeasures = true
+
 annotation PBI_QueryOrder = ["DirectLake - lh_retail_analytics"]
 
 annotation PBI_ProTooling = ["WebModelingEdit","TMDLView_Desktop","DaxQueryView_Desktop"]
