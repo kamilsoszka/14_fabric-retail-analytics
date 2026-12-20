@@ -71,37 +71,41 @@ table gold_fact_sales
 
 	column qty
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 458545d7-819e-cd87-a8f8-c0de5e4e397b
 		sourceLineageTag: qty
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: qty
 
 		annotation SummarizationSetBy = Automatic
 
 	column unit_price
 		dataType: double
+		isHidden
 		lineageTag: 60b7b549-e4af-01ff-99ba-5c798b041734
 		sourceLineageTag: unit_price
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: unit_price
 
 		annotation SummarizationSetBy = Automatic
 
 	column tax_rate
 		dataType: double
+		isHidden
 		lineageTag: bf8f0340-2c02-d26e-c408-e826b0da2a89
 		sourceLineageTag: tax_rate
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: tax_rate
 
 		annotation SummarizationSetBy = Automatic
 
 	column net_amount
 		dataType: double
+		isHidden
 		lineageTag: c199c2cd-b6c4-e0a6-724f-aceb613e7236
 		sourceLineageTag: net_amount
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: net_amount
 
 		annotation SummarizationSetBy = Automatic
@@ -126,65 +130,72 @@ table gold_fact_sales
 
 	column gross_value
 		dataType: double
+		isHidden
 		lineageTag: 9ac9cc44-3e4f-2fe6-e702-a3d37ad21f25
 		sourceLineageTag: gross_value
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: gross_value
 
 		annotation SummarizationSetBy = Automatic
 
 	column discount_amount
 		dataType: double
+		isHidden
 		lineageTag: d738c62d-14e0-fd91-ae39-d8ec575e212b
 		sourceLineageTag: discount_amount
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: discount_amount
 
 		annotation SummarizationSetBy = Automatic
 
 	column tax_amount
 		dataType: double
+		isHidden
 		lineageTag: d2583405-c3ce-5ca0-bbaa-2097be2c6d1d
 		sourceLineageTag: tax_amount
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: tax_amount
 
 		annotation SummarizationSetBy = Automatic
 
 	column ship_cost
 		dataType: double
+		isHidden
 		lineageTag: f9076fc4-eac9-f2b8-a415-31a9300be5a4
 		sourceLineageTag: ship_cost
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: ship_cost
 
 		annotation SummarizationSetBy = Automatic
 
 	column is_return
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 731c3109-f7fd-5775-e360-72206e8dfbf5
 		sourceLineageTag: is_return
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: is_return
 
 		annotation SummarizationSetBy = Automatic
 
 	column ship_weight
 		dataType: double
+		isHidden
 		lineageTag: fc9d3bc8-ae6a-2a6b-0dba-46e11e29d908
 		sourceLineageTag: ship_weight
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: ship_weight
 
 		annotation SummarizationSetBy = Automatic
 
 	column discount_applied
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 645ecfbd-fba5-f7b8-89ef-270949f3d8a3
 		sourceLineageTag: discount_applied
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: discount_applied
 
 		annotation SummarizationSetBy = Automatic
@@ -200,20 +211,22 @@ table gold_fact_sales
 
 	column delivery_days
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: b9c2f757-8359-bf32-bead-f76591a11051
 		sourceLineageTag: delivery_days
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: delivery_days
 
 		annotation SummarizationSetBy = Automatic
 
 	column hour
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 7fd5ed86-1198-5734-78d3-3994aa446f8a
 		sourceLineageTag: hour
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: hour
 
 		annotation SummarizationSetBy = Automatic
@@ -259,9 +272,10 @@ table gold_fact_sales
 
 	column net_amount_abs
 		dataType: double
+		isHidden
 		lineageTag: 9408649f-8bb8-cc73-ba5d-78d6a56fa52e
 		sourceLineageTag: net_amount_abs
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: net_amount_abs
 
 		annotation SummarizationSetBy = Automatic

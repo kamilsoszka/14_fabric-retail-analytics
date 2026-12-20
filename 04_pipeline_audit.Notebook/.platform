@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "04_pipeline_audit"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f1ce3c43-0f9e-845a-4824-d250ed447967"
+  }
+}
