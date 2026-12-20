@@ -11,6 +11,7 @@ license = { text = "MIT" }
 
 [project.optional-dependencies]
 dev = ["ruff>=0.6", "pytest>=8.0"]
+spark = ["pyspark>=3.5,<4", "delta-spark>=3.2,<4"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
