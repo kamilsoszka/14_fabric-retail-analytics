@@ -99,15 +99,15 @@ Executive Overview	KPI cards, quarterly sales vs average order value, top catego
 Products & Promotions	Top brands, category sales vs return rate, promotion types, product leaderboard	docs/images/page-2-products-promotions.png
 Stores & Customers	Top store cities, sales by day of week, loyalty tiers, orders by store type, customer leaderboard	docs/images/page-3-stores-customers.png
 Report screenshots
-docs/images/page-1-executive-overview.png
+https://docs/images/page-1-executive-overview.png
 
-docs/images/page-2-products-promotions.png
+https://docs/images/page-2-products-promotions.png
 
-docs/images/page-3-stores-customers.png
+https://docs/images/page-3-stores-customers.png
 
 Model view:
 
-docs/images/semantic-model-relationships.png
+https://docs/images/semantic-model-relationships.png
 
 Testing & CI
 GitHub Actions (.github/workflows/ci.yml) runs on every push and pull request:
@@ -199,3 +199,4 @@ text
 └── LICENSE
 License
 This project is licensed under the MIT License — see LICENSE.
+![DAX Studio export](docs/images/dax_studio.png)
