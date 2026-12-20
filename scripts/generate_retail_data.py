@@ -555,10 +555,12 @@ def _generate_dates(
 
 
 def _sample_hour(rng: random.Random, channel: str, store_type: str) -> int:
+    online_w = [1, 1, 1, 1, 1, 1, 2, 3, 4, 5, 5, 5, 5, 5, 6, 7, 8, 9, 9, 7, 5, 3, 2, 1]
+    mobile_w = [1, 1, 1, 1, 2, 3, 5, 6, 7, 8, 8, 7, 7, 6, 6, 5, 4, 3, 2, 2, 1, 1, 1, 1]
     if channel == "Online":
-        return rng.choices(range(24), weights=[1, 1, 1, 1, 1, 1, 2, 3, 4, 5, 5, 5, 5, 5, 6, 7, 8, 9, 9, 7, 5, 3, 2, 1])[0]
+        return rng.choices(range(24), weights=online_w)[0]
     if channel == "Mobile App":
-        return rng.choices(range(24), weights=[1, 1, 1, 1, 2, 3, 5, 6, 7, 8, 8, 7, 7, 6, 6, 6, 5, 4, 3, 2, 2, 1, 1, 1])[0]
+        return rng.choices(range(24), weights=mobile_w)[0]
     if channel == "Phone Order":
         return rng.randint(9, 20)
     if store_type in ("Convenience", "Hypermarket"):
@@ -615,7 +617,9 @@ def _generate_sales(
             delivery_days = min(10, rng.randint(1, 7)) if is_online else 0
 
             base_ret = 0.06 if channel == "Online" else (0.05 if channel == "Mobile App" else 0.015)
-            ret_prob = min(0.25, base_ret + (0.05 if delivery_days > 5 else 0.0) + (0.04 if disc_pct > 0.25 else 0.0))
+            deliv_pen = 0.05 if delivery_days > 5 else 0.0
+            disc_pen = 0.04 if disc_pct > 0.25 else 0.0
+            ret_prob = min(0.25, base_ret + deliv_pen + disc_pen)
             is_return = 1 if rng.random() < ret_prob else 0
 
             ship_cost = round(weight * qty * 0.5, 2) if (is_online and is_return == 0) else 0.0
