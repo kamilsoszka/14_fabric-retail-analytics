@@ -672,11 +672,8 @@ def generate_retail_dataset(
     end_date: datetime | None = None,
 ) -> Path:
     """Generate the full 6-file synthetic retail dataset and return the output directory."""
-    resolved_end_date = (
-        end_date
-        if end_date is not None
-        else datetime.now().replace(hour=0, minute=0, second=0, microsecond=0)
-    )
+    today = datetime.now().replace(hour=0, minute=0, second=0, microsecond=0)
+    resolved_end_date = end_date if end_date is not None else today
     if resolved_end_date < start_date:
         raise ValueError(f"end_date ({resolved_end_date}) must be >= start_date ({start_date})")
 
