@@ -1,10 +1,9 @@
 """Schema and contract tests for scripts/generate_retail_data.py."""
 
-from datetime import datetime
+import csv
 import importlib.util
+from datetime import datetime
 from pathlib import Path
-
-import pandas as pd
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 GENERATOR_PATH = REPO_ROOT / "scripts" / "generate_retail_data.py"
@@ -153,10 +152,15 @@ def _load_generator():
     return module
 
 
+def _read_csv_rows(path: Path) -> tuple[list[str], list[dict[str, str]]]:
+    with path.open("r", newline="", encoding="utf-8") as handle:
+        reader = csv.DictReader(handle)
+        assert reader.fieldnames is not None
+        return list(reader.fieldnames), list(reader)
+
+
 def test_generator_matches_input_contract_and_referential_integrity(tmp_path: Path):
     gen = _load_generator()
-    end_date = datetime(2025, 3, 31)
-
     gen.generate_retail_dataset(
         output_dir=tmp_path,
         n_sales=500,
@@ -165,44 +169,49 @@ def test_generator_matches_input_contract_and_referential_integrity(tmp_path: Pa
         n_stores=10,
         n_promotions=10,
         seed=42,
-        chunk_size=200,
-        end_date=end_date,
+        end_date=datetime(2025, 3, 31),
     )
 
-    dfs = {}
+    tables: dict[str, list[dict[str, str]]] = {}
     for filename, expected_cols in EXPECTED_COLUMNS.items():
         path = tmp_path / filename
         assert path.exists(), f"missing generated file: {filename}"
-        df = pd.read_csv(path)
-        assert list(df.columns) == expected_cols, f"column mismatch in {filename}"
-        dfs[filename] = df
+        cols, rows = _read_csv_rows(path)
+        assert cols == expected_cols, f"column mismatch in {filename}"
+        tables[filename] = rows
 
-    assert len(dfs["stores.csv"]) == 10
-    assert len(dfs["products.csv"]) == 25
-    assert len(dfs["promotions.csv"]) == 11  # 10 + promo_id=0
-    assert 0 in set(dfs["promotions.csv"]["promo_id"])
-    assert len(dfs["customers.csv"]) == 50
-    assert len(dfs["sales.csv"]) == 500
+    assert len(tables["stores.csv"]) == 10
+    assert len(tables["products.csv"]) == 25
+    assert len(tables["promotions.csv"]) == 11
+    assert "0" in {r["promo_id"] for r in tables["promotions.csv"]}
+    assert len(tables["customers.csv"]) == 50
+    assert len(tables["sales.csv"]) == 500
 
-    # Unique primary keys
-    for filename, pk in [
+    pk_map = [
         ("stores.csv", "store_id"),
         ("products.csv", "product_id"),
         ("promotions.csv", "promo_id"),
         ("customers.csv", "customer_id"),
         ("dates.csv", "date_key"),
         ("sales.csv", "sales_id"),
-    ]:
-        assert dfs[filename][pk].notna().all()
-        assert dfs[filename][pk].is_unique
+    ]
+    for filename, pk in pk_map:
+        keys = [r[pk] for r in tables[filename]]
+        assert all(keys)
+        assert len(keys) == len(set(keys))
 
-    # Foreign keys in sales.csv must all resolve to dimensions
-    sales = dfs["sales.csv"]
-    assert set(sales["store_id"]).issubset(set(dfs["stores.csv"]["store_id"]))
-    assert set(sales["product_id"]).issubset(set(dfs["products.csv"]["product_id"]))
-    assert set(sales["customer_id"]).issubset(set(dfs["customers.csv"]["customer_id"]))
-    assert set(sales["promo_id"]).issubset(set(dfs["promotions.csv"]["promo_id"]))
-    assert set(sales["date_key"]).issubset(set(dfs["dates.csv"]["date_key"]))
+    store_ids = {r["store_id"] for r in tables["stores.csv"]}
+    product_ids = {r["product_id"] for r in tables["products.csv"]}
+    customer_ids = {r["customer_id"] for r in tables["customers.csv"]}
+    promo_ids = {r["promo_id"] for r in tables["promotions.csv"]}
+    date_keys = {r["date_key"] for r in tables["dates.csv"]}
+
+    for row in tables["sales.csv"]:
+        assert row["store_id"] in store_ids
+        assert row["product_id"] in product_ids
+        assert row["customer_id"] in customer_ids
+        assert row["promo_id"] in promo_ids
+        assert row["date_key"] in date_keys
 
 
 def test_generator_is_deterministic_for_same_seed(tmp_path: Path):
@@ -221,11 +230,10 @@ def test_generator_is_deterministic_for_same_seed(tmp_path: Path):
             n_stores=5,
             n_promotions=5,
             seed=123,
-            chunk_size=50,
             end_date=end_date,
         )
 
     for filename in EXPECTED_COLUMNS:
-        assert (out_a / filename).read_text(encoding="utf-8") == (out_b / filename).read_text(
-            encoding="utf-8"
-        )
+        text_a = (out_a / filename).read_text(encoding="utf-8")
+        text_b = (out_b / filename).read_text(encoding="utf-8")
+        assert text_a == text_b
